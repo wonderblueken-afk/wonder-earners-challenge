@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wonder Earners — November Challenge (Nov 1–30)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2334C759'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='white' font-family='-apple-system,sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#6E6E73;
+    --green:#34C759; --green-d:#1F9D45; --green-soft:#E8F8EC;
+    --gold:#F5A623; --gold-soft:#FEF3E2; --line:rgba(0,0,0,.08);
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+    --r:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+
+  /* ===== top nav ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,245,247,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+  .logo-badge{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#34C759,#1F9D45);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem}
+  .logo small{display:block;font-weight:600;font-size:.68rem;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+  .nav .spacer{flex:1}
+  .btn-pill{
+    display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font-family:inherit;
+    background:var(--ink);color:#fff;font-size:.86rem;font-weight:700;padding:9px 18px;border-radius:999px;
+    transition:transform .15s ease,opacity .15s ease;
+  }
+  .btn-pill:active{transform:scale(.97)}
+  .btn-pill.gold{background:linear-gradient(135deg,#F5A623,#E28A00);box-shadow:0 6px 16px rgba(245,166,35,.35)}
+  .btn-pill.green{background:var(--green);box-shadow:0 6px 16px rgba(52,199,89,.32)}
+
+  /* ===== shop strip ===== */
+  .shop{max-width:1080px;margin:0 auto;padding:20px 16px 4px}
+  .shop-title{font-size:.8rem;font-weight:700;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .shop-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .shop-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:var(--shadow);
+    transition:transform .18s ease;
+  }
+  .shop-card:hover{transform:translateY(-2px)}
+  .shop-card .thumb{background:#fff;padding:10px;display:grid;place-items:center;flex:0 0 auto}
+  .shop-card .thumb img{width:100%;max-width:220px;aspect-ratio:1/1;object-fit:contain;border-radius:12px;background:#fff}
+  .shop-card .meta{padding:4px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .shop-card h3{font-size:.98rem;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .shop-card .sub{font-size:.78rem;color:var(--ink2);line-height:1.35}
+  .shop-card .go{
+    margin-top:auto;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:.82rem;font-weight:700;color:var(--green-d);padding:7px 14px;border-radius:999px;
+    background:var(--green-soft);
+  }
+  .shop-card .go svg{width:14px;height:14px}
+
+  /* ===== hero ===== */
+  .hero{
+    max-width:1080px;margin:0 auto;padding:56px 16px 44px;text-align:center;position:relative;
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold-d);background:var(--gold-soft);border:1px solid rgba(245,166,35,.25);
+    padding:7px 16px;border-radius:999px;margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.04;
+    background:linear-gradient(115deg,#1D1D1F 30%,#34C759 65%,#F5A623 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero h1 .star{display:block;font-size:clamp(1.1rem,2.4vw,1.5rem);font-weight:800;letter-spacing:.18em;margin-top:10px;color:var(--ink);background:none;-webkit-text-fill-color:var(--ink)}
+  .hero .tag{margin:18px auto 0;max-width:640px;font-size:clamp(1rem,2.2vw,1.18rem);color:var(--ink2);font-weight:500}
+  .hero .tag strong{color:var(--ink);font-weight:700}
+  .hero .period{
+    margin:22px auto 0;display:inline-flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+    border-radius:999px;padding:10px 22px;font-size:.92rem;font-weight:700;
+  }
+  .hero .period .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-soft);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(52,199,89,.22)}50%{box-shadow:0 0 0 7px rgba(52,199,89,.08)}}
+
+  /* ===== section base ===== */
+  .sec{max-width:1080px;margin:0 auto;padding:34px 16px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+  .sec-head h2{font-size:1.55rem;font-weight:800;letter-spacing:-.02em}
+  .sec-head .en{font-size:.8rem;font-weight:700;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ===== reward tiers ===== */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tier{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:18px 16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;
+  }
+  .tier .gmv{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .tier .posts{font-size:.8rem;color:var(--ink2);font-weight:600}
+  .tier .reward{
+    margin-top:8px;align-self:flex-start;font-size:.85rem;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#F5A623,#E28A00);border-radius:999px;padding:6px 14px;
+    box-shadow:0 4px 12px rgba(245,166,35,.3);
+  }
+  .tier.best{border-color:rgba(245,166,35,.45)}
+  .tier.best::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#F5A623,#FFD37E)}
+
+  /* ===== commission ===== */
+  .comm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .comm-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:20px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;
+  }
+  .comm-card .pct{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;color:var(--green-d)}
+  .comm-card .hit{font-size:.88rem;font-weight:700}
+  .comm-card .amt{
+    margin-top:4px;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(135deg,#F5A623,#E28A00);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .comm-card .note{font-size:.76rem;color:var(--ink2)}
+  .comm-guarantee{
+    margin-top:12px;background:linear-gradient(120deg,#7A4B00,#E28A00 45%,#F5A623);
+    color:#fff;border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;justify-content:center;gap:12px;
+    font-size:1.06rem;font-weight:600;box-shadow:0 10px 26px rgba(226,138,0,.28);text-align:center;
+  }
+  .comm-guarantee svg{width:24px;height:24px;flex:0 0 auto}
+  .comm-guarantee strong{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .comm-strip{
+    margin-top:12px;background:linear-gradient(120deg,#1F9D45,#34C759);color:#fff;
+    border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:800;font-size:1rem;box-shadow:0 10px 24px rgba(52,199,89,.25);
+  }
+  .comm-strip svg{width:20px;height:20px;flex:0 0 auto}
+
+  /* ===== lookup ===== */
+  .lookup{
+    background:linear-gradient(180deg,#FFFFFF,#F0F9F3);
+    border:1px solid rgba(52,199,89,.18);border-radius:24px;
+    box-shadow:var(--shadow);padding:28px 22px;max-width:680px;margin:0 auto;
+  }
+  .lookup .label{font-size:.8rem;font-weight:800;color:var(--green-d);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .lookup h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .lookup .desc{font-size:.92rem;color:var(--ink2);margin-bottom:18px}
+  .lookup-form{display:flex;gap:10px}
+  .lookup-form input{
+    flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:600;
+    border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:#fff;color:var(--ink);
+    outline:none;transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .lookup-form input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(52,199,89,.14)}
+  .lookup-form input::placeholder{color:#B8B8BC;font-weight:500}
+  .lookup-form .btn-pill{flex:0 0 auto;padding:13px 22px;font-size:.9rem}
+  .lookup-result{margin-top:16px;display:none;border-radius:16px;padding:18px;background:#fff;border:1px solid var(--line)}
+  .lookup-result.show{display:block;animation:rise .3s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .lookup-result .handle{font-weight:800;font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .res-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .res-head .av,.res-head .av-fb{width:52px;height:52px;font-size:1.1rem}
+  .res-head .res-id{min-width:0}
+  .res-head .res-id .handle{margin-bottom:2px;font-size:1.02rem}
+  .res-head .res-id .handle-sub{margin:0}
+  .lookup-result .handle::before{content:"@";color:var(--green-d)}
+  .lookup-result .pending{
+    display:flex;gap:12px;align-items:flex-start;background:var(--gold-soft);
+    border:1px solid rgba(245,166,35,.3);border-radius:12px;padding:12px 14px;margin-top:8px;
+  }
+  .lookup-result .pending svg{width:20px;height:20px;flex:0 0 auto;color:var(--gold-d);margin-top:2px}
+  .lookup-result .pending p{font-size:.88rem;color:#7A5A00}
+  .lookup-result .pending strong{display:block;font-size:.9rem;color:#5C4300;margin-bottom:2px}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .stat-box{background:#F7F7F9;border-radius:14px;padding:14px;text-align:center}
+  .stat-box .num{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .stat-box .lbl{font-size:.76rem;color:var(--ink2);font-weight:600;margin-top:2px}
+  .lookup-result .handle-sub{font-size:.82rem;color:var(--ink2);font-weight:600;margin:-2px 0 4px}
+  .lookup-result .stat-note{font-size:.78rem;color:var(--ink2);margin-top:12px;line-height:1.5}
+  .lookup-result .stat-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--green-d);text-decoration:none}
+  .lookup-result .stat-link:hover{text-decoration:underline}
+  .reward-banner{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 15px;border-radius:14px;background:linear-gradient(135deg,#FFF6E2,#FFEFCB);border:1px solid rgba(245,166,35,.45);box-shadow:0 6px 18px rgba(245,166,35,.16)}
+  .reward-banner .rb-ico{font-size:1.5rem;line-height:1.1;flex:0 0 auto}
+  .reward-banner .rb-title{font-size:.98rem;font-weight:800;color:#5A3A00;letter-spacing:-.01em}
+  .reward-banner .rb-sub{font-size:.79rem;color:#7A5A18;margin-top:4px;line-height:1.5}
+  .reward-progress{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:11px 13px;border-radius:12px;background:#F7F7F9;border:1px solid var(--line);font-size:.8rem;color:var(--ink2);line-height:1.5}
+  .reward-progress b{color:var(--ink)}
+  .reward-progress .rp-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px;flex:0 0 auto}
+
+
+  /* ===== leaderboard ticker ===== */
+  .lb-sub{font-size:.88rem;color:var(--ink2);margin:-4px 0 16px}
+  .tick-wrap{position:relative;overflow:hidden;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px 0}
+  .tick-wrap::before,.tick-wrap::after{content:"";position:absolute;top:0;bottom:0;width:52px;z-index:2;pointer-events:none}
+  .tick-wrap::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+  .tick-wrap::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+  .tick-track{display:flex;width:max-content;animation:tickScroll 36s linear infinite}
+  .tick-wrap:hover .tick-track{animation-play-state:paused}
+  .tick-set{display:flex;gap:12px;padding:0 6px}
+  @keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .rank-card{flex:0 0 auto;width:272px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px 15px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .rank-card:hover{transform:translateY(-2px);border-color:rgba(52,199,89,.45);box-shadow:0 10px 24px rgba(0,0,0,.07)}
+  .rank-top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .rank-id{min-width:0;flex:1}
+  .rank-no{width:24px;height:24px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--green-soft);color:var(--green-d)}
+  .rank-card.top1 .rank-no{background:linear-gradient(135deg,#FFE3AE,#F5A623);color:#6B4500}
+  .av{width:34px;height:34px;flex:0 0 auto;border-radius:50%;object-fit:cover;background:#EDEDF0;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.10)}
+  .av-fb{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:.86rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#34C759,#1F9D45);border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.10)}
+  .rank-name{font-size:.92rem;font-weight:800;letter-spacing:-.01em;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rank-h{font-size:.76rem;color:var(--ink2);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-h::before{content:"@";color:var(--green-d)}
+  .rank-nums{display:flex;gap:8px}
+  .rank-num{flex:1;background:#F7F7F9;border-radius:11px;padding:8px 6px;text-align:center}
+  .rank-num b{display:block;font-size:1.02rem;font-weight:800;letter-spacing:-.02em}
+  .rank-num span{font-size:.66rem;color:var(--ink2);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  .lb-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.78rem;color:var(--ink2)}
+  .lb-legend span b{color:var(--ink);font-weight:700}
+
+  /* ===== top videos ===== */
+  .vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .vid-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .vid-media{position:relative;background:#000}
+  .vid-media video{width:100%;aspect-ratio:9/16;max-height:460px;object-fit:cover;display:block}
+  .vid-tag{position:absolute;left:10px;top:10px;background:rgba(29,29,31,.82);color:#fff;font-size:.72rem;font-weight:800;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+  .vid-tag.gold{background:rgba(245,166,35,.95);color:#4A2E00}
+  .vid-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .vid-who{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .vid-who .av,.vid-who .av-fb{width:30px;height:30px;font-size:.72rem}
+  .vid-title{font-size:.98rem;font-weight:800;letter-spacing:-.01em}
+  .vid-meta{font-size:.8rem;color:var(--ink2);font-weight:600}
+  .vid-meta .h{color:var(--green-d)}
+  .vid-stats{display:flex;gap:8px;margin:9px 0 12px}
+  .vid-stats>div{flex:1;background:#F7F7F9;border-radius:10px;padding:7px 8px;text-align:center}
+  .vid-stats b{display:block;font-size:.95rem;font-weight:800;letter-spacing:-.02em}
+  .vid-stats span{font-size:.66rem;color:var(--ink2);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  .vid-actions{display:flex;gap:8px;margin-top:auto}
+  .btn-mini{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.82rem;font-weight:700;text-decoration:none;padding:10px 8px;border-radius:11px;background:var(--green);color:#fff;border:1px solid transparent;transition:filter .15s ease}
+  .btn-mini:hover{filter:brightness(.95)}
+  .btn-mini.ghost{background:#fff;color:var(--green-d);border-color:rgba(52,199,89,.35)}
+  .btn-mini svg{width:14px;height:14px;flex:0 0 auto}
+
+  /* ===== info ===== */
+  .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .info-item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
+    padding:18px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .info-item .ic{
+    flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:var(--green-soft);color:var(--green-d);
+  }
+  .info-item .ic svg{width:20px;height:20px}
+  .info-item p{font-size:.9rem;color:var(--ink)}
+  .info-item p b{font-weight:700}
+
+  /* ===== footer ===== */
+  .foot{max-width:1080px;margin:0 auto;padding:36px 16px 48px;text-align:center}
+  .foot .fine{font-size:.82rem;color:var(--ink2);max-width:560px;margin:0 auto 20px}
+  .foot .copy{font-size:.76rem;color:#A8A8AC;margin-top:18px}
+  .foot .btn-pill{font-size:.95rem;padding:14px 30px}
+
+  /* ===== coin rain ===== */
+  .rain{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .coin{
+    position:absolute;top:-48px;width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#FFE9A8,#F5A623 55%,#C97F00);
+    color:#8A5B00;display:grid;place-items:center;font-weight:800;font-size:13px;
+    box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),0 2px 6px rgba(245,166,35,.35);
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    6%{opacity:1}
+    100%{transform:translateY(108vh) rotate(400deg);opacity:.25}
+  }
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);z-index:80;
+    background:rgba(29,29,31,.94);color:#fff;font-size:.88rem;font-weight:600;
+    padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:86vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== responsive ===== */
+  @media(max-width:719px){
+    .shop-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+    .shop-card{flex-direction:column}
+    .shop-card .thumb{padding:6px;width:100%}
+    .shop-card .thumb img{width:100%;max-width:none;border-radius:8px}
+    .shop-card .meta{padding:2px 8px 10px;gap:4px}
+    .shop-card h3{font-size:.72rem;letter-spacing:0}
+    .shop-card .sub{display:none}
+    .shop-card .go{font-size:.62rem;padding:4px 9px}
+    .go-x{display:none}
+    .tiers{grid-template-columns:repeat(2,1fr)}
+    .comm{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+    .vid-grid{grid-template-columns:1fr;gap:12px}
+    .vid-media video{max-height:none}
+    .rank-card{width:236px}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:4px}
+    .sec-head::after{display:none}
+    .hero{padding-top:44px}
+  }
+  @media(max-width:379px){
+    .tiers{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero .period .dot{animation:none}
+    .coin{animation:none;display:none}
+    .shop-card:hover{transform:none}
+    .btn-pill:active{transform:none}
+  }
+
+  /* ===== batch tabs (added for the December / November split) ===== */
+  .nav .tabs{display:inline-flex;background:rgba(0,0,0,.055);border-radius:999px;padding:3px;gap:2px}
+  .nav .tab{font-size:.8rem;font-weight:800;padding:7px 13px;border-radius:999px;color:var(--ink2);white-space:nowrap;transition:background .15s ease,color .15s ease}
+  .nav .tab:hover{color:var(--ink)}
+  .nav .tab.active{background:#fff;color:var(--green-d);box-shadow:0 2px 8px rgba(0,0,0,.10)}
+  .foot .switcher{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+  .foot .switcher a{font-size:.84rem;font-weight:800;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .foot .switcher a.on{background:var(--green-d);color:#fff;border-color:var(--green-d)}
+  @media(max-width:719px){
+    .nav .tab{font-size:.74rem;padding:6px 11px}
+    .logo small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== coin rain layer ===== -->
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<!-- ===== top nav ===== -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="logo">
+      <span class="logo-badge">W</span>
+      <span>WonderBiotics<small>Creator Program</small></span>
+    </div>
+    <div class="spacer"></div>
+    <div class="tabs">
+      <a class="tab" href="./">December</a>
+      <a class="tab active" href="november.html" aria-current="page">November</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== shop strip ===== -->
+<div class="shop">
+  <div class="shop-title">Shop the Bundles</div>
+  <div class="shop-grid">
+
+    <a class="shop-card" href="https://shop.tiktok.com/us/pdp/wonderbiotics-daily-prebiotic-fiber-powder-30-stick-packs/1732349905506177607" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/fiber3.png" alt="Fiber x3 bundle" loading="lazy"></div>
+      <div class="meta">
+        <h3>Fiber*3</h3>
+        <div class="sub">Daily Fiber Mix 30×3 + Gift Tote — the hero bundle</div>
+        <span class="go">Shop <span class="go-x">on TikTok</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="shop-card" href="https://shop.tiktok.com/us/pdp/1732755001804558919" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/gut-combo.png" alt="Fiber + gut bundle" loading="lazy"></div>
+      <div class="meta">
+        <h3>Fiber+gut</h3>
+        <div class="sub">Daily Fiber Mix + Probiotics for gut health</div>
+        <span class="go">Shop <span class="go-x">on TikTok</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <a class="shop-card" href="https://shop.tiktok.com/us/pdp/1732754363040698951" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/meta-combo.png" alt="Fiber + metabolic health bundle" loading="lazy"></div>
+      <div class="meta">
+        <h3>Fiber+metabolic health</h3>
+        <div class="sub">Daily Fiber Mix + probiotics for metabolic health</div>
+        <span class="go">Shop <span class="go-x">on TikTok</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        </span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ===== hero ===== -->
+<header class="hero">
+  <div class="kicker">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>
+    November Challenge · Nov 1 – Nov 30
+  </div>
+  <h1>WONDER EARNERS<span class="star">EARN LIKE A STAR</span></h1>
+  <p class="tag">Join the <strong>Wonder Earners</strong>. Extra cash rewards + bonus commission for driving GMV this November. <strong>The more you post, the more you make!</strong></p>
+  <div class="period"><span class="dot"></span>Challenge Period: Nov 1 – Nov 30 · Black Friday</div>
+</header>
+
+<!-- ===== reward tiers ===== -->
+<section class="sec" id="rewards">
+  <div class="sec-head">
+    <h2>Reward Tiers</h2>
+    <span class="en">Cash on top of your commission</span>
+  </div>
+  <div class="tiers">
+    <div class="tier">
+      <span class="gmv">&gt;$300 GMV</span>
+      <span class="posts">Min. 5 posts</span>
+      <span class="reward">$100 REWARD</span>
+    </div>
+    <div class="tier">
+      <span class="gmv">&gt;$500 GMV</span>
+      <span class="posts">Min. 7 posts</span>
+      <span class="reward">$150 REWARD</span>
+    </div>
+    <div class="tier">
+      <span class="gmv">&gt;$1,000 GMV</span>
+      <span class="posts">Min. 10 posts</span>
+      <span class="reward">$300 REWARD</span>
+    </div>
+    <div class="tier">
+      <span class="gmv">&gt;$2,000 GMV</span>
+      <span class="posts">Min. 14 posts</span>
+      <span class="reward">$500 REWARD</span>
+    </div>
+    <div class="tier best">
+      <span class="gmv">&gt;$5,000 GMV</span>
+      <span class="posts">Min. 17 posts</span>
+      <span class="reward">$1,000 REWARD</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== commission ===== -->
+<section class="sec" id="commission">
+  <div class="sec-head">
+    <h2>Plus Commission Boost</h2>
+    <span class="en">Bonus commission on all sales</span>
+  </div>
+  <div class="comm">
+    <div class="comm-card">
+      <span class="pct">35%</span>
+      <span class="hit">Hit $5K GMV</span>
+      <span class="amt">At least $1,750</span>
+      <span class="note">in commission</span>
+    </div>
+    <div class="comm-card">
+      <span class="pct">40%</span>
+      <span class="hit">Hit $10K GMV</span>
+      <span class="amt">At least $4,000</span>
+      <span class="note">in commission</span>
+    </div>
+    <div class="comm-card">
+      <span class="pct">45%</span>
+      <span class="hit">Hit $30K GMV</span>
+      <span class="amt">At least $13,500</span>
+      <span class="note">in commission</span>
+    </div>
+  </div>
+  <div class="comm-strip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>
+    Bonus Commission on ALL sales — every sale counts toward your boost
+  </div>
+  <div class="comm-guarantee">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>
+    Shortfall vs. the TikTok backend? <strong>We pay the difference in cash.</strong>
+  </div>
+</section>
+
+<!-- ===== stats lookup ===== -->
+<section class="sec" id="lookup">
+  <div class="sec-head">
+    <h2>Check My Stats</h2>
+    <span class="en">Videos &amp; GMV lookup</span>
+  </div>
+  <div class="lookup">
+    <div class="label">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Creator Lookup
+    </div>
+    <h3>How am I doing?</h3>
+    <p class="desc">Enter your TikTok handle to see your November video count and your all-time GMV. Last updated Nov 25, 2026 (Nov 1&ndash;24 data batch); handles not in this batch will show up after the next refresh.</p>
+    <form class="lookup-form" id="lookupForm">
+      <input id="handleInput" type="text" placeholder="your TikTok handle" autocomplete="off" spellcheck="false">
+      <button class="btn-pill green" type="submit">Check</button>
+    </form>
+    <div class="lookup-result" id="lookupResult"></div>
+  </div>
+</section>
+
+<!-- ===== leaderboard ===== -->
+<section class="sec" id="leaderboard">
+  <div class="sec-head">
+    <h2>Top Earners</h2>
+    <span class="en">November roster &middot; TOP 5</span>
+  </div>
+  <p class="lb-sub">Ranked by total GMV. Tap a card to pull that creator's stats into the lookup above. <b>November roster only</b> — December has its own winner board and never reuses these names.</p>
+  <div class="tick-wrap">
+    <div class="tick-track" id="tickTrack"></div>
+  </div>
+  <div class="lb-legend">
+    <span><b>Videos</b> = posted on or after Nov 1, 2026 only</span>
+    <span><b>GMV</b> = all-time, including videos posted before November</span>
+  </div>
+</section>
+
+<!-- ===== top videos ===== -->
+<section class="sec" id="topvideos">
+  <div class="sec-head">
+    <h2>Top Videos</h2>
+    <span class="en">Watch, download, open on TikTok</span>
+  </div>
+  <p class="lb-sub">Three picks from the same data: the highest-GMV video of November, an oil-absorption demo, and a two-person dialogue.</p>
+  <div class="vid-grid">
+
+    <article class="vid-card">
+      <div class="vid-media">
+        <video controls playsinline preload="metadata" poster="assets/poster-top.jpg">
+          <source src="videos/7706439500871912718.mp4" type="video/mp4">
+        </video>
+        <span class="vid-tag gold">#1 &middot; Highest GMV</span>
+      </div>
+      <div class="vid-body">
+        <div class="vid-who"><img class="av" src="assets/av/lisrojas.10.jpg" alt="" loading="lazy"><div class="vid-title">Lis Rojas</div></div>
+        <div class="vid-meta"><span class="h">lisrojas.10</span> &middot; Nov 9, 2026</div>
+        <div class="vid-stats">
+          <div><b>$414.66</b><span>GMV</span></div>
+          <div><b>5</b><span>Nov videos</span></div>
+        </div>
+        <div class="vid-actions">
+          <a class="btn-mini" href="videos/7706439500871912718.mp4" download="daily-fiber-mix-lis-rojas.mp4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </a>
+          <a class="btn-mini ghost" href="https://www.tiktok.com/@lisrojas.10/video/7706439500871912718" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+            TikTok
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vid-card">
+      <div class="vid-media">
+        <video controls playsinline preload="metadata" poster="assets/poster-oil.jpg">
+          <source src="videos/7703782580667157774.mp4" type="video/mp4">
+        </video>
+        <span class="vid-tag">#2 &middot; Oil-absorption demo</span>
+      </div>
+      <div class="vid-body">
+        <div class="vid-who"><img class="av" src="assets/av/mayamakesgutscience.jpg" alt="" loading="lazy"><div class="vid-title">Maya</div></div>
+        <div class="vid-meta"><span class="h">mayamakesgutscience</span> &middot; Nov 2, 2026</div>
+        <div class="vid-stats">
+          <div><b>$58.34</b><span>GMV</span></div>
+          <div><b>48</b><span>Nov videos</span></div>
+        </div>
+        <div class="vid-actions">
+          <a class="btn-mini" href="videos/7703782580667157774.mp4" download="daily-fiber-mix-oil-demo.mp4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </a>
+          <a class="btn-mini ghost" href="https://www.tiktok.com/@mayamakesgutscience/video/7703782580667157774" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+            TikTok
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="vid-card">
+      <div class="vid-media">
+        <video controls playsinline preload="metadata" poster="assets/poster-duo.jpg">
+          <source src="videos/7702152381114666270.mp4" type="video/mp4">
+        </video>
+        <span class="vid-tag">#3 &middot; Two-person dialogue</span>
+      </div>
+      <div class="vid-body">
+        <div class="vid-who"><img class="av" src="assets/av/moralaqueteenamora.jpg" alt="" loading="lazy"><div class="vid-title">Mora &amp; mom</div></div>
+        <div class="vid-meta"><span class="h">moralaqueteenamora</span> &middot; Oct 29, 2026</div>
+        <div class="vid-stats">
+          <div><b>$46.62</b><span>GMV</span></div>
+          <div><b>2</b><span>Nov videos</span></div>
+        </div>
+        <div class="vid-actions">
+          <a class="btn-mini" href="videos/7702152381114666270.mp4" download="daily-fiber-mix-duo.mp4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download
+          </a>
+          <a class="btn-mini ghost" href="https://www.tiktok.com/@moralaqueteenamora/video/7702152381114666270" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+            TikTok
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== useful info ===== -->
+<section class="sec" id="info">
+  <div class="sec-head">
+    <h2>Useful Information</h2>
+    <span class="en">How it works</span>
+  </div>
+  <div class="info-grid">
+    <div class="info-item">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      </span>
+      <p><b>No enrollment needed</b> — just post. Videos posted Nov 1–30 (EST) count.</p>
+    </div>
+    <div class="info-item">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 12 4l8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg>
+      </span>
+      <p><b>Show the product</b> — videos must show real product shots (Daily Fiber Mix / Probiotics).</p>
+    </div>
+    <div class="info-item">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <p><b>Get paid</b> — rewards paid at your highest tier only. Cash via PayPal / Wise — W-9 needed.</p>
+    </div>
+    <div class="info-item">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      </span>
+      <p><b>Verified</b> via sign-up form + GMV / views screenshots by our team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== footer ===== -->
+<footer class="foot">
+  <p class="fine">Reward tiers and commission boost cannot be stacked. This page keeps the November (Nov 1&ndash;30) results; December counts from zero in its own tab.</p>
+  <div class="switcher">
+    <a href="./">December Challenge</a>
+    <a class="on" href="november.html">November Challenge</a>
+  </div>
+  <p class="copy">© 2026 WonderBiotics · Wonder Earners · Creator Program</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== stats data (filled from Excel later; keep empty until then) ===== */
+/* ===== creator data (from Creative data 2026-11-01 to 11-24 export) ===== */
+var DATA = [{"n":"Beth Recomienda🛍️","h":"ofertas_tiktok_oficial","v":5,"g":3548.76,"p":12,"a":["bethrecomienda","ofertastiktokoficial"],"ng":574.25,"av":"assets/av/ofertas_tiktok_oficial.jpg"},{"n":"Edith Torres","h":"la_torres_1","v":0,"g":2196.24,"p":3,"a":["edithtorres","latorres1"],"ng":0.0,"av":"assets/av/la_torres_1.jpg"},{"n":"Nicoll Montoya","h":"nicollmontoya.creator","v":6,"g":1863.78,"p":11,"a":["nicollmontoya","nicollmontoyacreator"],"ng":520.26,"av":"assets/av/nicollmontoya.creator.jpg"},{"n":"Irmadelfin520","h":"laembajadoradedescuentos","v":5,"g":1255.52,"p":5,"a":["irmadelfin520","laembajadoradedescuentos"],"ng":1255.52,"av":""},{"n":"Maya","h":"mayamakesgutscience","v":74,"g":791.89,"p":110,"a":["maya","mayamakesgutscience"],"ng":681.31,"av":"assets/av/mayamakesgutscience.jpg"},{"n":"Mora La Que Te Enamora","h":"moralaqueteenamora","v":2,"g":778.82,"p":12,"a":["moralaqueteenamora"],"ng":71.24,"av":"assets/av/moralaqueteenamora.jpg"},{"n":"wile07escaray0","h":"wile07escaray0","v":19,"g":599.69,"p":20,"a":["wile07escaray0"],"ng":599.69,"av":""},{"n":"raquelfindss","h":"raquelfindss","v":5,"g":518.46,"p":8,"a":["raquelfindss"],"ng":502.54,"av":"assets/av/raquelfindss.jpg"},{"n":"Lis Rojas","h":"lisrojas.10","v":5,"g":444.56,"p":5,"a":["lisrojas","lisrojas10"],"ng":444.56,"av":"assets/av/lisrojas.10.jpg"},{"n":"everydaystealz","h":"everydaystealz","v":0,"g":403.02,"p":1,"a":["everydaystealz"],"ng":0.0,"av":"assets/av/everydaystealz.jpg"},{"n":"favoritosderaquel","h":"favoritosderaquel","v":3,"g":384.2,"p":3,"a":["favoritosderaquel"],"ng":384.2,"av":""},{"n":"𝑵𝒐𝒓𝒗𝒆𝒍𝒚𝒔👗👠🌸","h":"norvelys38","v":8,"g":378.95,"p":8,"a":["norvelys38"],"ng":378.95,"av":""},{"n":"Construyetucuerpo","h":"construyetucuerpo2025","v":2,"g":359.3,"p":3,"a":["construyetucuerpo","construyetucuerpo2025"],"ng":131.27,"av":"assets/av/construyetucuerpo2025.jpg"},{"n":"liv","h":"livsbestfindss","v":0,"g":305.01,"p":1,"a":["liv","livsbestfindss"],"ng":0.0,"av":""},{"n":"Mari | TTS","h":"marianuchita","v":5,"g":277.93,"p":6,"a":["marianuchita","maritts"],"ng":262.01,"av":"assets/av/marianuchita.jpg"},{"n":"AlexyCrisTips","h":"alexycristips","v":1,"g":184.25,"p":1,"a":["alexycristips"],"ng":184.25,"av":""},{"n":"Patrick’s Picks","h":"patrickspicks77","v":0,"g":177.2,"p":4,"a":["patrickspicks","patrickspicks77"],"ng":0.0,"av":""},{"n":"Hillss","h":"hilss_fit","v":2,"g":148.08,"p":3,"a":["hillss","hilssfit"],"ng":0.0,"av":"assets/av/hilss_fit.jpg"},{"n":"Señoradelas4decadas✨","h":"gigigonza7","v":9,"g":141.92,"p":10,"a":["senoradelas4decadas","gigigonza7"],"ng":66.23,"av":""},{"n":"VitalityQueen233","h":"vitalityqueen233","v":0,"g":135.9,"p":55,"a":["vitalityqueen233"],"ng":0.0,"av":""},{"n":"approvedbysasha","h":"approvedbysasha","v":6,"g":125.18,"p":6,"a":["approvedbysasha"],"ng":125.18,"av":""},{"n":"Yasmin❤️","h":"yas_annette","v":1,"g":124.85,"p":4,"a":["yasmin","yasannette"],"ng":0.0,"av":""},{"n":"Holly🧚🏽hurricane👮🇨🇲🇺🇸","h":"hollyhurricane1","v":0,"g":123.98,"p":1,"a":["hollyhurricane","hollyhurricane1"],"ng":0.0,"av":""},{"n":"greyfinds","h":"greyfinds","v":0,"g":115.99,"p":2,"a":["greyfinds"],"ng":0.0,"av":""},{"n":"100 Tips for Anxiety Relief","h":"100anxietytips","v":8,"g":114.68,"p":8,"a":["100tipsforanxietyrelief","100anxietytips"],"ng":114.68,"av":""},{"n":"Alysia Magen🥊🙏","h":"alysiamagen","v":5,"g":110.88,"p":18,"a":["alysiamagen"],"ng":0.0,"av":""},{"n":"ArsenLifts","h":"arsenlifts","v":2,"g":109.6,"p":2,"a":["arsenlifts"],"ng":109.6,"av":""},{"n":"Beusa01","h":"beusa01","v":5,"g":108.46,"p":5,"a":["beusa01"],"ng":108.46,"av":""},{"n":"joprimefinds","h":"joprimefinds","v":0,"g":102.4,"p":3,"a":["joprimefinds"],"ng":0.0,"av":""},{"n":"Lilia FNP Educación de Salud","h":"lilia_latinacreator","v":0,"g":89.01,"p":2,"a":["liliafnpeducaciondesalud","lilialatinacreator"],"ng":0.0,"av":""},{"n":"hnliezgd","h":"hnliezgd","v":0,"g":87.59,"p":1,"a":["hnliezgd"],"ng":0.0,"av":""},{"n":"maruchy10","h":"maruchy10","v":0,"g":86.3,"p":1,"a":["maruchy10"],"ng":0.0,"av":""},{"n":"vivianettel","h":"vivianettel","v":0,"g":79.99,"p":2,"a":["vivianettel"],"ng":0.0,"av":""},{"n":"auryllc","h":"auryllc","v":4,"g":72.26,"p":5,"a":["auryllc"],"ng":24.5,"av":""},{"n":"fitpartnertipss","h":"fitpartnertipss","v":0,"g":67.36,"p":1,"a":["fitpartnertipss"],"ng":0.0,"av":""},{"n":"Christytpeek","h":"christytpeek","v":1,"g":63.93,"p":3,"a":["christytpeek"],"ng":0.0,"av":""},{"n":"SoyNoheliaenUsa","h":"soynoheliaenusa","v":5,"g":63.12,"p":6,"a":["soynoheliaenusa"],"ng":0.0,"av":""},{"n":"La potra","h":"lapotra505","v":3,"g":61.99,"p":3,"a":["lapotra","lapotra505"],"ng":61.99,"av":""},{"n":"TINA","h":"tipsdetina","v":3,"g":51.78,"p":3,"a":["tina","tipsdetina"],"ng":51.78,"av":""},{"n":"Angelica❤️","h":"angelicamgm2","v":1,"g":51.78,"p":1,"a":["angelica","angelicamgm2"],"ng":51.78,"av":""},{"n":"Estelita fitness","h":"estelitafitness21","v":12,"g":46.21,"p":12,"a":["estelitafitness","estelitafitness21"],"ng":46.21,"av":""},{"n":"Amberrrr","h":"amber.lynn.28","v":0,"g":45.62,"p":2,"a":["amberrrr","amberlynn28"],"ng":0.0,"av":""},{"n":"Tori’s Trendy Treasures 🎀🌀","h":"trendytreasures1120","v":0,"g":45.62,"p":1,"a":["toristrendytreasures","trendytreasures1120"],"ng":0.0,"av":""},{"n":"Sydney Palmieri","h":"sydneypaigesway","v":0,"g":44.2,"p":1,"a":["sydneypalmieri","sydneypaigesway"],"ng":0.0,"av":""},{"n":"LYL Health - supplements","h":"lylhealth","v":0,"g":41.81,"p":2,"a":["lylhealth","lylhealthsupplements"],"ng":0.0,"av":""},{"n":"Lex J 💕 ⭐️","h":"lexjmonet","v":0,"g":41.81,"p":1,"a":["lexj","lexjmonet"],"ng":0.0,"av":""},{"n":"bibianapardo13","h":"bibianapardo13","v":0,"g":39.64,"p":8,"a":["bibianapardo13"],"ng":0.0,"av":""},{"n":"🎀 𝓓𝓪𝓷𝓲𝓮𝓵𝓪🫶🏻TTKFINDS","h":"danieladiazamadecasa","v":2,"g":29.9,"p":3,"a":["danielattkfinds","ttkfinds","danieladiazamadecasa"],"ng":0.0,"av":""},{"n":"WONDERBIOTICS","h":"wonderbiotics.us","v":1,"g":29.9,"p":23,"a":["wonderbiotics","wonderbioticsus"],"ng":0.0,"av":""},{"n":"Catherine","h":"luvalwayscatherine","v":0,"g":29.9,"p":1,"a":["catherine","luvalwayscatherine"],"ng":0.0,"av":""},{"n":"andreainvegas29","h":"andreainvegas29","v":0,"g":29.9,"p":1,"a":["andreainvegas29"],"ng":0.0,"av":""},{"n":"patito0325","h":"patito03251","v":0,"g":29.9,"p":2,"a":["patito0325","patito03251"],"ng":0.0,"av":""},{"n":"racheldailyfinds","h":"racheldailyfinds","v":0,"g":29.9,"p":1,"a":["racheldailyfinds"],"ng":0.0,"av":""},{"n":"thegourmandgirl","h":"thegourmandgirl","v":0,"g":29.9,"p":1,"a":["thegourmandgirl"],"ng":0.0,"av":""},{"n":"Alle Brean","h":"influencedqueens","v":0,"g":25.89,"p":1,"a":["allebrean","influencedqueens"],"ng":0.0,"av":""},{"n":"jjfitness2026","h":"jjfitness2026","v":1,"g":25.12,"p":1,"a":["jjfitness2026"],"ng":25.12,"av":""},{"n":"Anyi Oliveros","h":"anyim310","v":0,"g":23.92,"p":2,"a":["anyioliveros","anyioliveross","anyim310"],"ng":0.0,"av":""},{"n":"The Last Deal Bende","h":"the_deal_bender","v":0,"g":23.92,"p":1,"a":["thelastdealbende","thedealbender"],"ng":0.0,"av":""},{"n":"abue.fit","h":"abue.fit","v":5,"g":23.62,"p":5,"a":["abuefit"],"ng":23.62,"av":""},{"n":"BlingByKay","h":"kennki1205","v":1,"g":23.62,"p":1,"a":["blingbykay","kennki1205"],"ng":23.62,"av":""},{"n":"Xiomara Vitteri","h":"xiomivi1","v":0,"g":23.62,"p":1,"a":["xiomaravitteri","xiomivi1"],"ng":0.0,"av":""},{"n":"Emma | Fiber in Real Life","h":"fiberinreallife","v":10,"g":20.82,"p":63,"a":["emmafiberinreallife","fiberinreallife"],"ng":20.82,"av":""},{"n":"Asa 🇨🇲 🇺🇸","h":"glowflowexplorewithvera","v":1,"g":20.58,"p":1,"a":["asa","glowflowexplorewithvera"],"ng":20.58,"av":""},{"n":"Karen C716","h":"kegg52","v":2,"g":20.08,"p":2,"a":["karenc716","kegg52"],"ng":20.08,"av":""},{"n":"EsthelaOlivia","h":"esthelaolivia","v":0,"g":19.9,"p":2,"a":["esthelaolivia"],"ng":0.0,"av":""},{"n":"Janeth Salazar","h":"janessgg","v":0,"g":19.6,"p":1,"a":["janethsalazar","janessgg"],"ng":0.0,"av":""},{"n":"Jvcabby🤍","h":"jvcabbyy","v":0,"g":19.6,"p":1,"a":["jvcabby","jvcabbyy"],"ng":0.0,"av":""},{"n":"nutrivita_","h":"nutrivita_","v":2,"g":16.72,"p":26,"a":["nutrivita"],"ng":16.72,"av":""},{"n":"Chely Alvarez 💖💖","h":"ventasdetiktok0","v":0,"g":16.24,"p":1,"a":["chelyalvarez","ventasdetiktok0"],"ng":0.0,"av":""},{"n":"Lis Perez 🌸🌸","h":"lisperezgold","v":10,"g":15.92,"p":11,"a":["lisperez","lisperezgold"],"ng":0.0,"av":""},{"n":"joannsettle","h":"joannsettle","v":1,"g":15.92,"p":2,"a":["joannsettle"],"ng":0.0,"av":""},{"n":"JJBrothers0809 🌀","h":"jjbrothers0809","v":0,"g":15.92,"p":1,"a":["jjbrothers0809"],"ng":0.0,"av":""},{"n":"Jonybateman","h":"jonybateman","v":0,"g":15.92,"p":1,"a":["jonybateman"],"ng":0.0,"av":""},{"n":"Sandra morales💫","h":"carolina.ruano.mo","v":0,"g":15.92,"p":1,"a":["sandramorales","carolinaruanomo"],"ng":0.0,"av":""},{"n":"SoyGuz 🔥","h":"soyguz31","v":0,"g":15.92,"p":1,"a":["soyguz","soyguz31"],"ng":0.0,"av":""},{"n":"🍭SugarRush🍭","h":"sugarrush71011","v":0,"g":15.74,"p":1,"a":["sugarrush","sugarrush71011"],"ng":0.0,"av":""},{"n":"Rochecabu","h":"rochecabu_","v":1,"g":15.72,"p":2,"a":["rochecabu"],"ng":15.72,"av":""},{"n":"Rosa Raudales","h":"soyrosaraudales","v":1,"g":15.72,"p":3,"a":["rosaraudales","soyrosaraudales"],"ng":0.0,"av":""},{"n":"Steph","h":"stephanieschultz98","v":1,"g":15.72,"p":1,"a":["steph","stephanieschultz98"],"ng":15.72,"av":""},{"n":"Ava | I Read the Label","h":"avareadsthelabel","v":56,"g":0.0,"p":78,"a":["avaireadthelabel","avareadsthelabel"],"ng":0.0,"av":""},{"n":"0","h":"","v":26,"g":0.0,"p":39,"a":["0","wildflowers633"],"ng":0.0,"av":""},{"n":"Laura | Midlife Routine Notes","h":"lauramidlifenotes","v":18,"g":0.0,"p":61,"a":["lauramidliferoutinenotes","lauramidlifenotes"],"ng":0.0,"av":""},{"n":"Maranda Herring","h":"drmarandaherring","v":14,"g":0.0,"p":14,"a":["marandaherring","drmarandaherring"],"ng":0.0,"av":""},{"n":"BraydenJGreenwell","h":"braydenxgreenwell","v":5,"g":0.0,"p":5,"a":["braydenjgreenwell","braydenxgreenwell"],"ng":0.0,"av":""},{"n":"KnoFinds","h":"knofinds","v":5,"g":0.0,"p":5,"a":["knofinds"],"ng":0.0,"av":""},{"n":"natylove311","h":"natylove311","v":4,"g":0.0,"p":4,"a":["natylove311"],"ng":0.0,"av":""},{"n":"Gabriel.natural","h":"gabriel.natural","v":3,"g":0.0,"p":4,"a":["gabrielnatural"],"ng":0.0,"av":""},{"n":"Inspiration Wink®💫🕯️","h":"inspirationwink","v":3,"g":0.0,"p":3,"a":["inspirationwink"],"ng":0.0,"av":""},{"n":"NandaRoman","h":"nandaroman17","v":3,"g":0.0,"p":3,"a":["nandaroman","nandaroman17"],"ng":0.0,"av":""},{"n":"dana","h":"danaguttruth","v":3,"g":0.0,"p":3,"a":["dana","danaguttruth"],"ng":0.0,"av":""},{"n":"Anaeli Dominguez","h":"anaelidominguezca","v":2,"g":0.0,"p":2,"a":["anaelidominguez","anaelidominguezca"],"ng":0.0,"av":""},{"n":"BigBodyBenz","h":"mercyclark82","v":2,"g":0.0,"p":2,"a":["bigbodybenz","mercyclark82"],"ng":0.0,"av":""},{"n":"Forevermore2689","h":"itsavibeinyour40s","v":2,"g":0.0,"p":2,"a":["forevermore2689","itsavibeinyour40s"],"ng":0.0,"av":""},{"n":"Josh & Kristy","h":"joshandkristy","v":2,"g":0.0,"p":2,"a":["joshkristy","joshandkristy"],"ng":0.0,"av":""},{"n":"NatashaRenea_Beauty","h":"tasha94131","v":2,"g":0.0,"p":2,"a":["natashareneabeauty","tasha94131"],"ng":0.0,"av":""},{"n":"Nini","h":"cielo25.6","v":2,"g":0.0,"p":2,"a":["nini","cielo256"],"ng":0.0,"av":""},{"n":"angelaperes615 🎂🌞🌻🙏🏻","h":"_la.cocina.de.wita_","v":2,"g":0.0,"p":2,"a":["angelaperes615","lacocinadewita"],"ng":0.0,"av":""},{"n":"knotips","h":"knotips","v":2,"g":0.0,"p":2,"a":["knotips"],"ng":0.0,"av":""},{"n":"stephg","h":"stephg431","v":2,"g":0.0,"p":2,"a":["stephg","stephg431"],"ng":0.0,"av":""},{"n":"👜🩱👠Mi Tiendita Online👗🩴🎒","h":"danselva05","v":2,"g":0.0,"p":2,"a":["mitienditaonline","danselva05"],"ng":0.0,"av":""},{"n":"💜Bald Confidence💜","h":"bald_confidence","v":2,"g":0.0,"p":2,"a":["baldconfidence"],"ng":0.0,"av":""},{"n":"Abby Glow🐣🐦‍🔥","h":"abby__glow","v":1,"g":0.0,"p":2,"a":["abbyglow"],"ng":0.0,"av":""},{"n":"Ada reyes","h":"adareyes012894","v":1,"g":0.0,"p":1,"a":["adareyes","adareyes012894"],"ng":0.0,"av":""},{"n":"Adoree.Latoya","h":"themboysgrammie","v":1,"g":0.0,"p":1,"a":["adoreelatoya","themboysgrammie"],"ng":0.0,"av":""},{"n":"Aleya | Glowing over 40+","h":"aleyasbeautycorner","v":1,"g":0.0,"p":1,"a":["aleyaglowingover40","aleyasbeautycorner"],"ng":0.0,"av":""},{"n":"Amie Beasley UGC","h":"amiebeasley","v":1,"g":0.0,"p":1,"a":["amiebeasleyugc","amiebeasley"],"ng":0.0,"av":""},{"n":"Amy | Life • Beauty • Mom Life","h":"amyjeanwalker","v":1,"g":0.0,"p":1,"a":["amylifebeautymomlife","amyjeanwalker"],"ng":0.0,"av":""},{"n":"AngelicaG Finds","h":"angelikgutierrezm","v":1,"g":0.0,"p":1,"a":["angelicagfinds","angelikgutierrezm"],"ng":0.0,"av":""},{"n":"Aracelis 🤝🙏","h":"aracelisfeliz3","v":1,"g":0.0,"p":2,"a":["aracelis","aracelisfeliz3"],"ng":0.0,"av":""},{"n":"Auntie E, Health and Beauty","h":"evetterussell","v":1,"g":0.0,"p":1,"a":["auntieehealthandbeauty","evetterussell"],"ng":0.0,"av":""},{"n":"Ayleen Moreno","h":"ayleenmorenougc","v":1,"g":0.0,"p":1,"a":["ayleenmoreno","ayleenmorenougc"],"ng":0.0,"av":""},{"n":"BIVIANA MATUTE🦋","h":"bivianamatute3","v":1,"g":0.0,"p":1,"a":["bivianamatute","bivianamatute3"],"ng":0.0,"av":""},{"n":"Brittany🌻","h":"brittseymore","v":1,"g":0.0,"p":1,"a":["brittany","brittseymore"],"ng":0.0,"av":""},{"n":"CROWNLUXE LLC","h":"dudu53022","v":1,"g":0.0,"p":1,"a":["crownluxellc","dudu53022"],"ng":0.0,"av":""},{"n":"Calvin Fashion","h":"calvinfashion5","v":1,"g":0.0,"p":1,"a":["calvinfashion","calvinfashion5"],"ng":0.0,"av":""},{"n":"Carlajournals","h":"hermitcrabcake","v":1,"g":0.0,"p":1,"a":["carlajournals","hermitcrabcake"],"ng":0.0,"av":""},{"n":"Carol+Belleza,Skin Care, Salud","h":"aryanitips_belleza_skin","v":1,"g":0.0,"p":1,"a":["carolbellezaskincaresalud","aryanitipsbellezaskin"],"ng":0.0,"av":""},{"n":"Caseyjo.t85","h":"caseyjot85","v":1,"g":0.0,"p":1,"a":["caseyjot85"],"ng":0.0,"av":""},{"n":"Cassie","h":"riggs.cassie","v":1,"g":0.0,"p":1,"a":["cassie","riggscassie"],"ng":0.0,"av":""},{"n":"Charlinelabellevie","h":"charlinelabellevie","v":1,"g":0.0,"p":1,"a":["charlinelabellevie"],"ng":0.0,"av":""},{"n":"Chef CaDaryl","h":"ahintofbrownsuga54","v":1,"g":0.0,"p":1,"a":["chefcadaryl","ahintofbrownsuga54"],"ng":0.0,"av":""},{"n":"Claudia Castañeda ✨","h":"lachina0427","v":1,"g":0.0,"p":1,"a":["claudiacastaneda","lachina0427"],"ng":0.0,"av":""},{"n":"Creaciones","h":"yanetrivera701","v":1,"g":0.0,"p":1,"a":["creaciones","yanetrivera701"],"ng":0.0,"av":""},{"n":"CrystalSweet🌛⭐️🧭","h":"crystalsweet70","v":1,"g":0.0,"p":1,"a":["crystalsweet","crystalsweet70"],"ng":0.0,"av":""},{"n":"Dawn 🌻⚡️💛 TT Shop Affiliate","h":"soulfulsunflowers","v":1,"g":0.0,"p":1,"a":["dawnttshopaffiliate","soulfulsunflowers"],"ng":0.0,"av":""},{"n":"Dayanis & Lorenzo","h":"worldwidecoaches","v":1,"g":0.0,"p":1,"a":["dayanislorenzo","worldwidecoaches"],"ng":0.0,"av":""},{"n":"Delisha acharya Lama","h":"delisha.acharya.l","v":1,"g":0.0,"p":1,"a":["delishaacharyalama","delishaacharyal"],"ng":0.0,"av":""},{"n":"ELIZABETH 🩵","h":"eliizabethmans","v":1,"g":0.0,"p":1,"a":["elizabeth","eliizabethmans"],"ng":0.0,"av":""},{"n":"Ela Vale","h":"lazara.elaine","v":1,"g":0.0,"p":1,"a":["elavale","lazaraelaine"],"ng":0.0,"av":""},{"n":"Flor ✨","h":"withflor","v":1,"g":0.0,"p":1,"a":["flor","withflor"],"ng":0.0,"av":""},{"n":"Funny.Bone.RGV","h":"funny.bone.rgv","v":1,"g":0.0,"p":1,"a":["funnybonergv"],"ng":0.0,"av":""},{"n":"Ghostly🧃aka 📚 S.M. Maldo 📚","h":"ghostlybutbeautiful","v":1,"g":0.0,"p":1,"a":["ghostlyakasmmaldo","ghostlybutbeautiful"],"ng":0.0,"av":""},{"n":"Greyshaly|SAHM🎀","h":"greyshalysahm","v":1,"g":0.0,"p":1,"a":["greyshalysahm"],"ng":0.0,"av":""},{"n":"H a n n a h 🩺📚💪🏻🏠","h":"barely.hannahh","v":1,"g":0.0,"p":1,"a":["hannah","barelyhannahh"],"ng":0.0,"av":""},{"n":"Harperrr~🍁🍂","h":"harper_fawn","v":1,"g":0.0,"p":1,"a":["harperrr","harperfawn"],"ng":0.0,"av":""},{"n":"Helen❌ SBF #RAWFAM","h":"helenhauckchurch","v":1,"g":0.0,"p":1,"a":["helensbfrawfam","helenhauckchurch"],"ng":0.0,"av":""},{"n":"Ida Gonzalez 👑🎶","h":"dolly31_90","v":1,"g":0.0,"p":1,"a":["idagonzalez","dolly3190"],"ng":0.0,"av":""},{"n":"Irresistibly You","h":"irresistiblyyou","v":1,"g":0.0,"p":1,"a":["irresistiblyyou"],"ng":0.0,"av":""},{"n":"JMills.779","h":"jmills.779","v":1,"g":0.0,"p":1,"a":["jmills779"],"ng":0.0,"av":""},{"n":"Jai 🦋","h":"lifewithjaianna","v":1,"g":0.0,"p":1,"a":["jai","lifewithjaianna"],"ng":0.0,"av":""},{"n":"Jean mitchel","h":"turboshopnow","v":1,"g":0.0,"p":2,"a":["jeanmitchel","turboshopnow"],"ng":0.0,"av":""},{"n":"Jefe & Lovey","h":"jefeandlovey","v":1,"g":0.0,"p":1,"a":["jefelovey","jefeandlovey"],"ng":0.0,"av":""},{"n":"Jessicasparkles✨️✨️✨️","h":"jessicassparklingjourney","v":1,"g":0.0,"p":1,"a":["jessicasparkles","jessicassparklingjourney"],"ng":0.0,"av":""},{"n":"Jules","h":"bella02166","v":1,"g":0.0,"p":1,"a":["jules","bella02166"],"ng":0.0,"av":""},{"n":"Keeneslife","h":"5littlekeenemonkies","v":1,"g":0.0,"p":1,"a":["keeneslife","5littlekeenemonkies"],"ng":0.0,"av":""},{"n":"Kesha Speaks Truth","h":"keshaspeakstruth","v":1,"g":0.0,"p":1,"a":["keshaspeakstruth"],"ng":0.0,"av":""},{"n":"KiKi.curls Beauty Creator","h":"kiki_curls","v":1,"g":0.0,"p":1,"a":["kikicurlsbeautycreator","kikicurls"],"ng":0.0,"av":""},{"n":"Laz","h":"dealswithlaz","v":1,"g":0.0,"p":1,"a":["laz","dealswithlaz"],"ng":0.0,"av":""},{"n":"Lindsay Maddox","h":"ljsanders2021","v":1,"g":0.0,"p":1,"a":["lindsaymaddox","ljsanders2021"],"ng":0.0,"av":""},{"n":"Liz wright 🍩👸","h":"elizabethmontalvo21","v":1,"g":0.0,"p":1,"a":["lizwright","elizabethmontalvo21"],"ng":0.0,"av":""},{"n":"Lizzie","h":"eli.zam27","v":1,"g":0.0,"p":1,"a":["lizzie","elizam27"],"ng":0.0,"av":""},{"n":"LovelyChunku💕💙🧿","h":"poudelchunku34","v":1,"g":0.0,"p":1,"a":["lovelychunku","poudelchunku34"],"ng":0.0,"av":""},{"n":"Maggie Maltaverne","h":"maggiemalt","v":1,"g":0.0,"p":1,"a":["maggiemaltaverne","maggiemalt"],"ng":0.0,"av":""},{"n":"Making Our Marks","h":"mlmarks","v":1,"g":0.0,"p":1,"a":["makingourmarks","mlmarks"],"ng":0.0,"av":""},{"n":"Mamapantz","h":"chaoticreviews","v":1,"g":0.0,"p":1,"a":["mamapantz","chaoticreviews"],"ng":0.0,"av":""},{"n":"Meg Makes It Happen ☀️","h":"megmakesithappen","v":1,"g":0.0,"p":1,"a":["megmakesithappen"],"ng":0.0,"av":""},{"n":"Megan Reviews It","h":"meg.isnt.here","v":1,"g":0.0,"p":1,"a":["meganreviewsit","megisnthere"],"ng":0.0,"av":""},{"n":"Melinda Sanchez","h":"melisan1972","v":1,"g":0.0,"p":1,"a":["melindasanchez","melisan1972"],"ng":0.0,"av":""},{"n":"Miriam Mirel Martínez","h":"mirelmartine","v":1,"g":0.0,"p":1,"a":["miriammirelmartinez","mirelmartine"],"ng":0.0,"av":""},{"n":"NYC keke City Girl Diaries 🗽","h":"nyc_keekee","v":1,"g":0.0,"p":1,"a":["nyckekecitygirldiaries","nyckeekee"],"ng":0.0,"av":""},{"n":"Natasha W.","h":"mommawags3","v":1,"g":0.0,"p":1,"a":["natashaw","mommawags3"],"ng":0.0,"av":""},{"n":"Nikki Ladybug ❌","h":"nikkiladybug","v":1,"g":0.0,"p":1,"a":["nikkiladybug"],"ng":0.0,"av":""},{"n":"Nila Kira’s wife","h":"anime_bl_kpop","v":1,"g":0.0,"p":1,"a":["nilakiraswife","animeblkpop"],"ng":0.0,"av":""},{"n":"Rachel Doll","h":"racheldoll86","v":1,"g":0.0,"p":1,"a":["racheldoll","racheldoll86"],"ng":0.0,"av":""},{"n":"Renee ❌💪✝️","h":"reneewalker972","v":1,"g":0.0,"p":1,"a":["renee","reneewalker972"],"ng":0.0,"av":""},{"n":"Rice 🌾","h":"ricensalt","v":1,"g":0.0,"p":1,"a":["rice","ricensalt"],"ng":0.0,"av":""},{"n":"Rosi shops","h":"rosisanchezshops","v":1,"g":0.0,"p":1,"a":["rosishops","rosisanchezshops"],"ng":0.0,"av":""},{"n":"STARLAEATS 🇰🇭","h":"starlaeats","v":1,"g":0.0,"p":1,"a":["starlaeats"],"ng":0.0,"av":""},{"n":"Serena","h":"serenacollins99","v":1,"g":0.0,"p":1,"a":["serena","serenacollins99"],"ng":0.0,"av":""},{"n":"Setty L'ajt 🫟💙","h":"settylajt","v":1,"g":0.0,"p":1,"a":["settylajt"],"ng":0.0,"av":""},{"n":"Shenyta la chapina","h":"shenyclaudio","v":1,"g":0.0,"p":1,"a":["shenytalachapina","shenyclaudio"],"ng":0.0,"av":""},{"n":"Shop Biz Collabs","h":"shopbizcollabs","v":1,"g":0.0,"p":1,"a":["shopbizcollabs"],"ng":0.0,"av":""},{"n":"Simply Corinthia","h":"simplycorinthia","v":1,"g":0.0,"p":1,"a":["simplycorinthia"],"ng":0.0,"av":""},{"n":"Skailey Boutique","h":"sandylareine07","v":1,"g":0.0,"p":1,"a":["skaileyboutique","sandylareine07"],"ng":0.0,"av":""},{"n":"TaylorMurphyLife","h":"taylormurphylife","v":1,"g":0.0,"p":1,"a":["taylormurphylife"],"ng":0.0,"av":""},{"n":"Tiny","h":"carleseshamya2","v":1,"g":0.0,"p":1,"a":["tiny","carleseshamya2"],"ng":0.0,"av":""},{"n":"Wealthy Shanae 💰","h":"shanaespov","v":1,"g":0.0,"p":1,"a":["wealthyshanae","shanaespov"],"ng":0.0,"av":""},{"n":"Yadziri MUA","h":"yadzirimakeupartist","v":1,"g":0.0,"p":1,"a":["yadzirimua","yadzirimakeupartist"],"ng":0.0,"av":""},{"n":"Yusmari1🩸🩸🩸","h":"yusmari104","v":1,"g":0.0,"p":1,"a":["yusmari1","yusmari104"],"ng":0.0,"av":""},{"n":"Zen Finds Dealz","h":"zenfindsdealz","v":1,"g":0.0,"p":1,"a":["zenfindsdealz"],"ng":0.0,"av":""},{"n":"Zy ✨","h":"zyliaarmoni","v":1,"g":0.0,"p":1,"a":["zy","zyliaarmoni"],"ng":0.0,"av":""},{"n":"ambermfcknwood","h":"ambermfcknwood","v":1,"g":0.0,"p":1,"a":["ambermfcknwood"],"ng":0.0,"av":""},{"n":"ashley.b.rising","h":"ashley.b.rising","v":1,"g":0.0,"p":1,"a":["ashleybrising"],"ng":0.0,"av":""},{"n":"bethwells711🌸","h":"bethwells711","v":1,"g":0.0,"p":1,"a":["bethwells711"],"ng":0.0,"av":""},{"n":"breezytime","h":"breezytime63","v":1,"g":0.0,"p":2,"a":["breezytime","breezytime63"],"ng":0.0,"av":""},{"n":"che0_che0","h":"che0_che0","v":1,"g":0.0,"p":1,"a":["che0che0"],"ng":0.0,"av":""},{"n":"childofgracegroup7texas","h":"childofgracegroup7texas","v":1,"g":0.0,"p":1,"a":["childofgracegroup7texas"],"ng":0.0,"av":""},{"n":"echosotko","h":"echosotko","v":1,"g":0.0,"p":1,"a":["echosotko"],"ng":0.0,"av":""},{"n":"hannahhandy625","h":"hannahhandy625","v":1,"g":0.0,"p":1,"a":["hannahhandy625"],"ng":0.0,"av":""},{"n":"iamuserava","h":"iamuserava","v":1,"g":0.0,"p":1,"a":["iamuserava"],"ng":0.0,"av":""},{"n":"inspired&reviewing","h":"inspiredreviewing","v":1,"g":0.0,"p":1,"a":["inspiredreviewing"],"ng":0.0,"av":""},{"n":"itsevegirl24","h":"itsevegirl24","v":1,"g":0.0,"p":1,"a":["itsevegirl24"],"ng":0.0,"av":""},{"n":"jdlmoney8","h":"jdlmoney8","v":1,"g":0.0,"p":1,"a":["jdlmoney8"],"ng":0.0,"av":""},{"n":"kristisfavoritefinds","h":"kristisfavoritefinds","v":1,"g":0.0,"p":1,"a":["kristisfavoritefinds"],"ng":0.0,"av":""},{"n":"lady b","h":"ladya_be","v":1,"g":0.0,"p":1,"a":["ladyb","ladyabe"],"ng":0.0,"av":""},{"n":"lzael","h":"lzael05","v":1,"g":0.0,"p":1,"a":["lzael","lzael05"],"ng":0.0,"av":""},{"n":"mamaa_feliciaa","h":"mamaa_feliciaa","v":1,"g":0.0,"p":1,"a":["mamaafeliciaa"],"ng":0.0,"av":""},{"n":"mialissette","h":"msmialissette","v":1,"g":0.0,"p":1,"a":["mialissette","msmialissette"],"ng":0.0,"av":""},{"n":"mwuah.cecile","h":"mwuah.cecile","v":1,"g":0.0,"p":1,"a":["mwuahcecile"],"ng":0.0,"av":""},{"n":"nia tortilla ♡","h":"niatortilla","v":1,"g":0.0,"p":1,"a":["niatortilla"],"ng":0.0,"av":""},{"n":"sam | mft grad student 🧠✨","h":"fgt.sam","v":1,"g":0.0,"p":1,"a":["sammftgradstudent","fgtsam"],"ng":0.0,"av":""},{"n":"senortakito","h":"senortakito","v":1,"g":0.0,"p":1,"a":["senortakito"],"ng":0.0,"av":""},{"n":"tess","h":"tessfibermaxx","v":1,"g":0.0,"p":1,"a":["tess","tessfibermaxx"],"ng":0.0,"av":""},{"n":"trishygeee","h":"trishygeee","v":1,"g":0.0,"p":1,"a":["trishygeee"],"ng":0.0,"av":""},{"n":"whitetaildepartment","h":"whitetaildepartment","v":1,"g":0.0,"p":1,"a":["whitetaildepartment"],"ng":0.0,"av":""},{"n":"♡Holli🐻 | TTS♡","h":"justholliec","v":1,"g":0.0,"p":1,"a":["hollitts","justholliec"],"ng":0.0,"av":""},{"n":"❌ Just Kyle ❌","h":"cast_iron_kyle2.0","v":1,"g":0.0,"p":1,"a":["justkyle","castironkyle20"],"ng":0.0,"av":""},{"n":"𝐺𝑒́𝑛𝑒𝑠𝑖𝑠","h":"gnesis_3","v":1,"g":0.0,"p":1,"a":["gnesis3"],"ng":0.0,"av":""},{"n":"𝓁𝓎𝓈𝓈𝒾𝑒 𝓁𝑜𝓊","h":"lovefromlyssie","v":1,"g":0.0,"p":1,"a":["lovefromlyssie"],"ng":0.0,"av":""},{"n":"𝚃𝚊𝚢𝚕𝚊𝚛𝚙𝚘𝚛𝚝.𝚌𝚘","h":"ohttayy","v":1,"g":0.0,"p":1,"a":["ohttayy"],"ng":0.0,"av":""},{"n":"🇸🇻Karlyta D baten🇬🇹=🇺🇸","h":"karlytacastillo","v":1,"g":0.0,"p":1,"a":["karlytadbaten","karlytacastillo"],"ng":0.0,"av":""},{"n":"🌼🌼Desiree’Arrasmith🌼🌼","h":"desiarrasmith","v":1,"g":0.0,"p":1,"a":["desireearrasmith","desiarrasmith"],"ng":0.0,"av":""},{"n":"🐛 𝐥𝐚 𝐉𝐞𝐧𝐲𝐬 🦋","h":"jenifer.carolina40","v":1,"g":0.0,"p":1,"a":["jenifer.carolina40"],"ng":0.0,"av":""},{"n":"🐣🌷🍒🌵🇲🇽🦅Gloria💜♒️💯💙","h":"gloria.garcia7866","v":1,"g":0.0,"p":1,"a":["gloria","gloriagarcia7866"],"ng":0.0,"av":""},{"n":"👑🦂💎🇭🇳 Iconic 🐙 beauty","h":"iconicbeautysp","v":1,"g":0.0,"p":1,"a":["iconicbeauty","iconicbeautysp"],"ng":0.0,"av":""},{"n":"🕷️yosanny","h":"yosanny_2","v":1,"g":0.0,"p":1,"a":["yosanny","yosanny2"],"ng":0.0,"av":""},{"n":"🖤Mamakempton❤️","h":"alissakempton","v":1,"g":0.0,"p":1,"a":["mamakempton","alissakempton"],"ng":0.0,"av":""},{"n":"🪬 ♡ bidi","h":"yourfavoritebidi","v":1,"g":0.0,"p":1,"a":["bidi","yourfavoritebidi"],"ng":0.0,"av":""},{"n":"$ElJalisco59$","h":"eljalisco95","v":0,"g":0.0,"p":1,"a":["eljalisco59","eljalisco95"],"ng":0.0,"av":""},{"n":"@sandrinefinds","h":"sandrineamah","v":0,"g":0.0,"p":1,"a":["sandrinefinds","sandrineamah"],"ng":0.0,"av":""},{"n":"ATHENA PARIS","h":"athena.parriss","v":0,"g":0.0,"p":1,"a":["athenaparis","athenaparriss"],"ng":0.0,"av":""},{"n":"AVIANA, BSN, RN | I’m a Mommy","h":"avianale","v":0,"g":0.0,"p":1,"a":["avianabsnrnimamommy","avianale"],"ng":0.0,"av":""},{"n":"Abby","h":"abby.carlos","v":0,"g":0.0,"p":1,"a":["abby","abbycarlos"],"ng":0.0,"av":""},{"n":"Adrienne💌🫶🏼","h":"adrienneapproved","v":0,"g":0.0,"p":2,"a":["adrienne","adrienneapproved"],"ng":0.0,"av":""},{"n":"Alejandra Ventura","h":"alejandra_ventura28","v":0,"g":0.0,"p":1,"a":["alejandraventura","alejandraventura28"],"ng":0.0,"av":""},{"n":"Alekatt","h":"alekat55","v":0,"g":0.0,"p":1,"a":["alekatt","alekat55"],"ng":0.0,"av":""},{"n":"Alexia","h":"ahhlexiahh_","v":0,"g":0.0,"p":1,"a":["alexia","ahhlexiahh"],"ng":0.0,"av":""},{"n":"Alfredorooliva","h":"alfredorodriguez889","v":0,"g":0.0,"p":1,"a":["alfredorooliva","alfredorodriguez889"],"ng":0.0,"av":""},{"n":"Alisha Sylvestri🥉","h":"slymom","v":0,"g":0.0,"p":2,"a":["alishasylvestri","slymom"],"ng":0.0,"av":""},{"n":"Alma 🌹💙💫","h":"alma197910","v":0,"g":0.0,"p":1,"a":["alma","alma197910"],"ng":0.0,"av":""},{"n":"Alzheimer’s Prevention Project","h":"maryann_with_a_plan","v":0,"g":0.0,"p":1,"a":["alzheimerspreventionproject","maryannwithaplan"],"ng":0.0,"av":""},{"n":"Amanda 🤍","h":"amandaovalle_","v":0,"g":0.0,"p":1,"a":["amanda","amandaovalle"],"ng":0.0,"av":""},{"n":"America morgan","h":"americamorgan5","v":0,"g":0.0,"p":1,"a":["americamorgan","americamorgan5"],"ng":0.0,"av":""},{"n":"Ana.juliaponc","h":"ana.juliaponce","v":0,"g":0.0,"p":1,"a":["anajuliaponc","anajuliaponce"],"ng":0.0,"av":""},{"n":"Anastasia 🤍","h":"stas.shopfinds","v":0,"g":0.0,"p":1,"a":["anastasia","stasshopfinds"],"ng":0.0,"av":""},{"n":"AngelP","h":"angelina.p980","v":0,"g":0.0,"p":1,"a":["angelp","angelinap980"],"ng":0.0,"av":""},{"n":"Anilu","h":"anilu_60","v":0,"g":0.0,"p":1,"a":["anilu","anilu60"],"ng":0.0,"av":""},{"n":"Annie🦋","h":"annie_wellness_lifestyle","v":0,"g":0.0,"p":1,"a":["annie","anniewellnesslifestyle"],"ng":0.0,"av":""},{"n":"Ash B","h":"ashlyn_baileyyy","v":0,"g":0.0,"p":1,"a":["ashb","ashlynbaileyyy"],"ng":0.0,"av":""},{"n":"Ashley Beaird ❤️","h":"ashleynbeaird","v":0,"g":0.0,"p":2,"a":["ashleybeaird","ashleynbeaird"],"ng":0.0,"av":""},{"n":"Autism Mom Life with Sia","h":"siacreatesit","v":0,"g":0.0,"p":1,"a":["autismmomlifewithsia","siacreatesit"],"ng":0.0,"av":""},{"n":"BabybooMandy","h":"mandy82723","v":0,"g":0.0,"p":1,"a":["babyboomandy","mandy82723"],"ng":0.0,"av":""},{"n":"Bambi","h":"riri99_0","v":0,"g":0.0,"p":1,"a":["bambi","riri990"],"ng":0.0,"av":""},{"n":"Baylee✨","h":"bdecker.4","v":0,"g":0.0,"p":2,"a":["baylee","bdecker4"],"ng":0.0,"av":""},{"n":"Beatriz ✨","h":"beatrizm03","v":0,"g":0.0,"p":1,"a":["beatriz","beatrizm03"],"ng":0.0,"av":""},{"n":"Beccaccah🕊️💕🕊️💕🕊️","h":"rebeccalewis930","v":0,"g":0.0,"p":1,"a":["beccaccah","rebeccalewis930"],"ng":0.0,"av":""},{"n":"BeeJay | Mom of 2 | TTS","h":"itsbreejo","v":0,"g":0.0,"p":1,"a":["beejaymomof2tts","itsbreejo"],"ng":0.0,"av":""},{"n":"Belen.","h":"carolinablanco2410","v":0,"g":0.0,"p":1,"a":["belen","carolinablanco2410"],"ng":0.0,"av":""},{"n":"Beneony70","h":"beneony70","v":0,"g":0.0,"p":2,"a":["beneony70"],"ng":0.0,"av":""},{"n":"BestShopDeals","h":"edsbestshopdeals","v":0,"g":0.0,"p":2,"a":["bestshopdeals","edsbestshopdeals"],"ng":0.0,"av":""},{"n":"Betty Gomez","h":"chapina9360","v":0,"g":0.0,"p":1,"a":["bettygomez","chapina9360"],"ng":0.0,"av":""},{"n":"Betty Pupo","h":"betty.pupo8","v":0,"g":0.0,"p":1,"a":["bettypupo","bettypupo8"],"ng":0.0,"av":""},{"n":"Bobby Boyd","h":"bobbyboydliving","v":0,"g":0.0,"p":1,"a":["bobbyboyd","bobbyboydliving"],"ng":0.0,"av":""},{"n":"Brady2x","h":"altarclothing","v":0,"g":0.0,"p":1,"a":["brady2x","altarclothing"],"ng":0.0,"av":""},{"n":"Brayden Taft","h":"brayden_taft","v":0,"g":0.0,"p":1,"a":["braydentaft"],"ng":0.0,"av":""},{"n":"Breanna 🦋 Beauty & Lifestyle","h":"blopez0903","v":0,"g":0.0,"p":1,"a":["breannabeautylifestyle","blopez0903"],"ng":0.0,"av":""},{"n":"Brookie Buys","h":"brookie.buys","v":0,"g":0.0,"p":3,"a":["brookiebuys"],"ng":0.0,"av":""},{"n":"CAPRI","h":"locdinwithcapri","v":0,"g":0.0,"p":1,"a":["capri","locdinwithcapri"],"ng":0.0,"av":""},{"n":"Caligan❌G7","h":"caligan1975","v":0,"g":0.0,"p":1,"a":["caligang7","caligan1975"],"ng":0.0,"av":""},{"n":"Camila","h":"camilacastaneda99","v":0,"g":0.0,"p":1,"a":["camila","camilacastaneda99"],"ng":0.0,"av":""},{"n":"Campbell's Funhouse #NLCN","h":"campbell.life_","v":0,"g":0.0,"p":1,"a":["campbellsfunhousenlcn","campbelllife"],"ng":0.0,"av":""},{"n":"Charlotte Webb","h":"_charlotte_webb","v":0,"g":0.0,"p":1,"a":["charlottewebb"],"ng":0.0,"av":""},{"n":"Chill.vibes.daily","h":"chill.vibes.daily","v":0,"g":0.0,"p":1,"a":["chillvibesdaily"],"ng":0.0,"av":""},{"n":"Coach Royal👑✨","h":"royaltooriches","v":0,"g":0.0,"p":1,"a":["coachroyal","royaltooriches"],"ng":0.0,"av":""},{"n":"Cookie🍪","h":"petstoreonline_cookie","v":0,"g":0.0,"p":1,"a":["cookie","petstoreonlinecookie"],"ng":0.0,"av":""},{"n":"CreateThriveLA","h":"createthrivela","v":0,"g":0.0,"p":1,"a":["createthrivela"],"ng":0.0,"av":""},{"n":"DJ Bossman Torrillo","h":"patricktorrillo","v":0,"g":0.0,"p":1,"a":["djbossmantorrillo","patricktorrillo"],"ng":0.0,"av":""},{"n":"Da hair hoochie","h":"teonaab","v":0,"g":0.0,"p":1,"a":["dahairhoochie","teonaab"],"ng":0.0,"av":""},{"n":"Dailubys","h":"dailubys","v":0,"g":0.0,"p":1,"a":["dailubys"],"ng":0.0,"av":""},{"n":"Dama Beauty Studio","h":"damatorq","v":0,"g":0.0,"p":23,"a":["damabeautystudio","damatorq"],"ng":0.0,"av":""},{"n":"Dary💫","h":"dary_431","v":0,"g":0.0,"p":1,"a":["dary","dary431"],"ng":0.0,"av":""},{"n":"Dawna Lee","h":"uniquelee_dawna","v":0,"g":0.0,"p":2,"a":["dawnalee","uniqueleedawna"],"ng":0.0,"av":""},{"n":"Des Unique 😘","h":"dessswitdamesss","v":0,"g":0.0,"p":1,"a":["desunique","dessswitdamesss"],"ng":0.0,"av":""},{"n":"DesiEssence","h":"desireedvdm","v":0,"g":0.0,"p":3,"a":["desiessence","desireedvdm"],"ng":0.0,"av":""},{"n":"Dey","h":"ericdeissyrg","v":0,"g":0.0,"p":2,"a":["dey","ericdeissyrg"],"ng":0.0,"av":""},{"n":"Diana| UGC| TTS","h":"dpz_98","v":0,"g":0.0,"p":1,"a":["dianaugctts","dpz98"],"ng":0.0,"av":""},{"n":"Dr. Rox Holistic Health","h":"dr.roxholistichealth","v":0,"g":0.0,"p":2,"a":["drroxholistichealth"],"ng":0.0,"av":""},{"n":"Drew_Finds","h":"drew_finds17473","v":0,"g":0.0,"p":30,"a":["drewfinds","drewfinds17473"],"ng":0.0,"av":""},{"n":"ELIZABETH","h":"elizabethrecomienda0","v":0,"g":0.0,"p":1,"a":["elizabeth","elizabethrecomienda0"],"ng":0.0,"av":""},{"n":"Elevateyourlife","h":"sweetbutpsychok","v":0,"g":0.0,"p":1,"a":["elevateyourlife","sweetbutpsychok"],"ng":0.0,"av":""},{"n":"Elianny | Lifestyle","h":"elizabethri08","v":0,"g":0.0,"p":1,"a":["eliannylifestyle","elizabethri08"],"ng":0.0,"av":""},{"n":"Enso adonus","h":"adonusen","v":0,"g":0.0,"p":1,"a":["ensoadonus","adonusen"],"ng":0.0,"av":""},{"n":"Erika Lauterbach TEACHER","h":"erikadlauterbach","v":0,"g":0.0,"p":1,"a":["erikalauterbachteacher","erikadlauterbach"],"ng":0.0,"av":""},{"n":"FINDSbyNIKKY","h":"findsbynikky","v":0,"g":0.0,"p":1,"a":["findsbynikky"],"ng":0.0,"av":""},{"n":"FLOR 🌸 MEXICANA 🇲🇽","h":"flor_mexicana1","v":0,"g":0.0,"p":1,"a":["flormexicana","flormexicana1"],"ng":0.0,"av":""},{"n":"Faith💚","h":"igbadunology","v":0,"g":0.0,"p":1,"a":["faith","igbadunology"],"ng":0.0,"av":""},{"n":"Fancyranger34","h":"fancyranger34","v":0,"g":0.0,"p":1,"a":["fancyranger34"],"ng":0.0,"av":""},{"n":"Fany🔥","h":"fany54048","v":0,"g":0.0,"p":1,"a":["fany","fany54048"],"ng":0.0,"av":""},{"n":"Fiorella Detalles 🇩🇴","h":"fiorelladetalles30","v":0,"g":0.0,"p":1,"a":["fiorelladetalles","fiorelladetalles30"],"ng":0.0,"av":""},{"n":"Glitter It All","h":"glitteritall","v":0,"g":0.0,"p":1,"a":["glitteritall"],"ng":0.0,"av":""},{"n":"God's Dwelling Place","h":"blessone07","v":0,"g":0.0,"p":1,"a":["godsdwellingplace","blessone07"],"ng":0.0,"av":""},{"n":"Goddess❌ 🧿F Divine Love","h":"glammasklosetofficial","v":0,"g":0.0,"p":1,"a":["goddessfdivinelove","glammasklosetofficial"],"ng":0.0,"av":""},{"n":"Gretel Shop 🧿","h":"shopwhithdragon","v":0,"g":0.0,"p":1,"a":["gretelshop","shopwhithdragon"],"ng":0.0,"av":""},{"n":"Gris Rey / Reviews","h":"grisrey17","v":0,"g":0.0,"p":1,"a":["grisreyreviews","grisrey17"],"ng":0.0,"av":""},{"n":"Guss","h":"gusstavoofertas","v":0,"g":0.0,"p":4,"a":["guss","gusstavoofertas"],"ng":0.0,"av":""},{"n":"Gwen | UGC Creator","h":"rnlilacs","v":0,"g":0.0,"p":1,"a":["gwenugccreator","rnlilacs"],"ng":0.0,"av":""},{"n":"Harley Pasternak MSc.","h":"harley_pasternak","v":0,"g":0.0,"p":2,"a":["harleypasternakmsc","harleypasternak"],"ng":0.0,"av":""},{"n":"Heather K","h":"genetic.nightmare","v":0,"g":0.0,"p":1,"a":["heatherk","geneticnightmare"],"ng":0.0,"av":""},{"n":"Heather |TTS","h":"hware78backup","v":0,"g":0.0,"p":3,"a":["heathertts","hware78backup"],"ng":0.0,"av":""},{"n":"Heather 🩷","h":"highclassheather","v":0,"g":0.0,"p":1,"a":["heather","highclassheather"],"ng":0.0,"av":""},{"n":"Her Good Era ✨","h":"thebodybynixx","v":0,"g":0.0,"p":1,"a":["hergoodera","thebodybynixx"],"ng":0.0,"av":""},{"n":"Hernández21","h":"hernandez21212121","v":0,"g":0.0,"p":1,"a":["hernandez21","hernandez21212121"],"ng":0.0,"av":""},{"n":"Hortencia peñaloza","h":"hortencia.01152","v":0,"g":0.0,"p":1,"a":["hortenciapenaloza","hortencia01152"],"ng":0.0,"av":""},{"n":"IWFTYA","h":"monstermashmili","v":0,"g":0.0,"p":1,"a":["iwftya","monstermashmili"],"ng":0.0,"av":""},{"n":"Ivy","h":"queenivytron","v":0,"g":0.0,"p":2,"a":["ivy","queenivytron"],"ng":0.0,"av":""},{"n":"Jackie","h":"shopvibezone","v":0,"g":0.0,"p":1,"a":["jackie","shopvibezone"],"ng":0.0,"av":""},{"n":"Janeth❤️‍🔥FA🇭🇳nissi1125","h":"nissi2511","v":0,"g":0.0,"p":1,"a":["janethfanissi1125","nissi2511"],"ng":0.0,"av":""},{"n":"Jay","h":"its.jayrashon","v":0,"g":0.0,"p":1,"a":["jay","itsjayrashon"],"ng":0.0,"av":""},{"n":"Jenna","h":"jbabyhipps","v":0,"g":0.0,"p":1,"a":["jenna","jbabyhipps"],"ng":0.0,"av":""},{"n":"JennyLeon♡Vibes","h":"leon_jenny","v":0,"g":0.0,"p":1,"a":["jennyleonvibes","leonjenny"],"ng":0.0,"av":""},{"n":"Jess 🖤","h":"jpeeples89","v":0,"g":0.0,"p":1,"a":["jess","jpeeples89"],"ng":0.0,"av":""},{"n":"Jess 🧿 Aka SashaBaron35 🥰","h":"jessiesworld27","v":0,"g":0.0,"p":1,"a":["jessakasashabaron35","jessiesworld27"],"ng":0.0,"av":""},{"n":"Jessica","h":"jessicajohnson1383","v":0,"g":0.0,"p":1,"a":["jessica","jessicajohnson1383"],"ng":0.0,"av":""},{"n":"Jessica Robledo","h":"jessicarobledo1986","v":0,"g":0.0,"p":1,"a":["jessicarobledo","jessicarobledo1986"],"ng":0.0,"av":""},{"n":"Joslynnicole","h":"jossnicole93","v":0,"g":0.0,"p":1,"a":["joslynnicole","jossnicole93"],"ng":0.0,"av":""},{"n":"Juan c Jesus","h":"millonariocomic4","v":0,"g":0.0,"p":1,"a":["juancjesus","millonariocomic4"],"ng":0.0,"av":""},{"n":"Juana la cubana","h":"juana.la.cubana511","v":0,"g":0.0,"p":1,"a":["juanalacubana","juanalacubana511"],"ng":0.0,"av":""},{"n":"Jules | TTS 🧚🏼‍♀️","h":"juliedarleneee","v":0,"g":0.0,"p":1,"a":["julestts","juliedarleneee"],"ng":0.0,"av":""},{"n":"K Marie","h":"kayynexttdoorr3","v":0,"g":0.0,"p":1,"a":["kmarie","kayynexttdoorr3"],"ng":0.0,"av":""},{"n":"Kabore Kabore","h":"kissmebykabore","v":0,"g":0.0,"p":1,"a":["kaborekabore","kissmebykabore"],"ng":0.0,"av":""},{"n":"Kala |Girl Mom |All the things","h":"kala3kay","v":0,"g":0.0,"p":1,"a":["kalagirlmomallthethings","kala3kay"],"ng":0.0,"av":""},{"n":"Karen | Anti-Trad SAHMom","h":"karenklein.writes","v":0,"g":0.0,"p":1,"a":["karenantitradsahmom","karenkleinwrites"],"ng":0.0,"av":""},{"n":"Karin/PoderFemenino","h":"karin13100","v":0,"g":0.0,"p":4,"a":["karinpoderfemenino","karin13100"],"ng":0.0,"av":""},{"n":"Karissa🌻 Girl Mama~Book lover","h":"karissababino","v":0,"g":0.0,"p":1,"a":["karissagirlmamabooklover","karissababino"],"ng":0.0,"av":""},{"n":"Karla Michelle","h":"tufavorita1982","v":0,"g":0.0,"p":1,"a":["karlamichelle","tufavorita1982"],"ng":0.0,"av":""},{"n":"Katrina | Working mama🩵","h":"raisingbabyt","v":0,"g":0.0,"p":2,"a":["katrinaworkingmama","raisingbabyt"],"ng":0.0,"av":""},{"n":"Katy UGC","h":"katyramirez93","v":0,"g":0.0,"p":1,"a":["katyugc","katyramirez93"],"ng":0.0,"av":""},{"n":"KaylasCorner","h":"kaylascorners","v":0,"g":0.0,"p":1,"a":["kaylascorner","kaylascorners"],"ng":0.0,"av":""},{"n":"Kheenaa💃✨","h":"keenachhetri0","v":0,"g":0.0,"p":1,"a":["kheenaa","keenachhetri0"],"ng":0.0,"av":""},{"n":"Kota!","h":"blueheelerkota","v":0,"g":0.0,"p":1,"a":["kota","blueheelerkota"],"ng":0.0,"av":""},{"n":"Kristi","h":"crazydoglady_kristi","v":0,"g":0.0,"p":1,"a":["kristi","crazydogladykristi"],"ng":0.0,"av":""},{"n":"Kylie G.🦋","h":"lovekyy95","v":0,"g":0.0,"p":1,"a":["kylieg","lovekyy95"],"ng":0.0,"av":""},{"n":"K💜","h":"kaymkay304","v":0,"g":0.0,"p":2,"a":["k","kaymkay304"],"ng":0.0,"av":""},{"n":"La Mejor Salud🧉🪴","h":"tumejorsalud97","v":0,"g":0.0,"p":3,"a":["lamejorsalud","tumejorsalud97"],"ng":0.0,"av":""},{"n":"La mamá de Elliot❤️","h":"alejamed1na","v":0,"g":0.0,"p":1,"a":["lamamadeelliot","alejamed1na"],"ng":0.0,"av":""},{"n":"La vida es bella","h":"lavidaesbella_usa","v":0,"g":0.0,"p":1,"a":["lavidaesbella","lavidaesbellausa"],"ng":0.0,"av":""},{"n":"LaMamichula","h":"lamami.chula","v":0,"g":0.0,"p":1,"a":["lamamichula"],"ng":0.0,"av":""},{"n":"La_china90","h":"eglys_90","v":0,"g":0.0,"p":1,"a":["lachina90","eglys90"],"ng":0.0,"av":""},{"n":"LadiesFirst Aroma","h":"ladiesfirst31grs","v":0,"g":0.0,"p":1,"a":["ladiesfirstaroma","ladiesfirst31grs"],"ng":0.0,"av":""},{"n":"Lady Lex","h":"ladylex1525","v":0,"g":0.0,"p":1,"a":["ladylex","ladylex1525"],"ng":0.0,"av":""},{"n":"Leydy Plazas","h":"leydyplazas","v":0,"g":0.0,"p":1,"a":["leydyplazas"],"ng":0.0,"av":""},{"n":"Liesl2014 TTS HOME & FAMILY","h":"liesl2014","v":0,"g":0.0,"p":1,"a":["liesl2014ttshomefamily","liesl2014"],"ng":0.0,"av":""},{"n":"LifeviaLily","h":"mama_of_s.m.a.c._","v":0,"g":0.0,"p":1,"a":["lifevialily","mamaofsmac"],"ng":0.0,"av":""},{"n":"LifewithDeirdre","h":"lifewithdeirdre","v":0,"g":0.0,"p":1,"a":["lifewithdeirdre"],"ng":0.0,"av":""},{"n":"Lilla no bulto","h":"lilla.no.bulto","v":0,"g":0.0,"p":1,"a":["lillanobulto"],"ng":0.0,"av":""},{"n":"Lilly Begha😍","h":"lilly_subba","v":0,"g":0.0,"p":1,"a":["lillybegha","lillysubba"],"ng":0.0,"av":""},{"n":"Lisalove1978","h":"lisalove1978","v":0,"g":0.0,"p":1,"a":["lisalove1978"],"ng":0.0,"av":""},{"n":"Literal Black Widow-Solo Mom 3","h":"modernday_marquetta","v":0,"g":0.0,"p":1,"a":["literalblackwidowsolomom3","moderndaymarquetta"],"ng":0.0,"av":""},{"n":"Liv","h":"crawnolivia_","v":0,"g":0.0,"p":1,"a":["liv","crawnolivia"],"ng":0.0,"av":""},{"n":"Lopez69","h":"a_lopez006","v":0,"g":0.0,"p":1,"a":["lopez69","a_lopez006"],"ng":0.0,"av":""},{"n":"Lorraine ❌️","h":"justmisslorraine","v":0,"g":0.0,"p":1,"a":["lorraine","justmisslorraine"],"ng":0.0,"av":""},{"n":"Lucia💕","h":"sairanavarro51","v":0,"g":0.0,"p":1,"a":["lucia","sairanavarro51"],"ng":0.0,"av":""},{"n":"Lydia_blessed_90","h":"lydia_blessed_90","v":0,"g":0.0,"p":1,"a":["lydiablessed90"],"ng":0.0,"av":""},{"n":"Maile l  Beauty After 40","h":"mailecabral","v":0,"g":0.0,"p":1,"a":["mailelbeautyafter40","mailecabral"],"ng":0.0,"av":""},{"n":"Mama Jaz ♡","h":"sosajazzz_","v":0,"g":0.0,"p":1,"a":["mamajaz","sosajazzz"],"ng":0.0,"av":""},{"n":"Mandy | SAHM TTS","h":"mnm0786","v":0,"g":0.0,"p":1,"a":["mandysahmtts","mnm0786"],"ng":0.0,"av":""},{"n":"MaravillaM💕","h":"mari_cela41","v":0,"g":0.0,"p":1,"a":["maravillam","maricela41"],"ng":0.0,"av":""},{"n":"Maria autism mama","h":"mommaof2boysttsfinds26","v":0,"g":0.0,"p":1,"a":["mariaautismmama","mommaof2boysttsfinds26"],"ng":0.0,"av":""},{"n":"Mari✨","h":"marishopysave","v":0,"g":0.0,"p":1,"a":["mari","marishopysave"],"ng":0.0,"av":""},{"n":"Mary-Kate","h":"marykatelizabeth","v":0,"g":0.0,"p":1,"a":["marykate","marykatelizabeth"],"ng":0.0,"av":""},{"n":"Maryhappy","h":"maryhappy97","v":0,"g":0.0,"p":1,"a":["maryhappy","maryhappy97"],"ng":0.0,"av":""},{"n":"Mashke","h":"mashkegoicoechea","v":0,"g":0.0,"p":1,"a":["mashke","mashkegoicoechea"],"ng":0.0,"av":""},{"n":"MayCan","h":"maycan_newstart","v":0,"g":0.0,"p":1,"a":["maycan","maycannewstart"],"ng":0.0,"av":""},{"n":"Mersy ☥","h":"mersyycarolina","v":0,"g":0.0,"p":1,"a":["mersy","mersyycarolina"],"ng":0.0,"av":""},{"n":"Michoacana1980🛍️","h":"michoacana1980","v":0,"g":0.0,"p":1,"a":["michoacana1980"],"ng":0.0,"av":""},{"n":"Millie UGC Creator","h":"millieorte","v":0,"g":0.0,"p":1,"a":["millieugccreator","millieorte"],"ng":0.0,"av":""},{"n":"Miranda 🤸🏼‍♀️","h":"ugc_miranda","v":0,"g":0.0,"p":1,"a":["miranda","ugcmiranda"],"ng":0.0,"av":""},{"n":"Mo | Philly Content Creator","h":"namaste_35","v":0,"g":0.0,"p":1,"a":["mophillycontentcreator","namaste35"],"ng":0.0,"av":""},{"n":"Monica OMCT 💜","h":"onemorecustomthreads","v":0,"g":0.0,"p":2,"a":["monicaomct","onemorecustomthreads"],"ng":0.0,"av":""},{"n":"Monica | Lifestyle content ♥︎","h":"vicharaamonicaak","v":0,"g":0.0,"p":1,"a":["monicalifestylecontent","vicharaamonicaak"],"ng":0.0,"av":""},{"n":"Ms Ellie","h":"msellie.brand","v":0,"g":0.0,"p":2,"a":["msellie","mselliebrand"],"ng":0.0,"av":""},{"n":"Ms Sassy","h":"thesassymisty69","v":0,"g":0.0,"p":1,"a":["mssassy","thesassymisty69"],"ng":0.0,"av":""},{"n":"Ms. B","h":"mrsbeauty02","v":0,"g":0.0,"p":1,"a":["msb","mrsbeauty02"],"ng":0.0,"av":""},{"n":"Nate Robinson","h":"naterobinsonfitness","v":0,"g":0.0,"p":4,"a":["naterobinson","naterobinsonfitness"],"ng":0.0,"av":""},{"n":"Neecey B Lifestyle","h":"neeceybest","v":0,"g":0.0,"p":1,"a":["neeceyblifestyle","neeceybest"],"ng":0.0,"av":""},{"n":"Neesha","h":"elizabethdantor4","v":0,"g":0.0,"p":1,"a":["neesha","elizabethdantor4"],"ng":0.0,"av":""},{"n":"Nirmala Ale","h":"ranamagar2230","v":0,"g":0.0,"p":1,"a":["nirmalaale","ranamagar2230"],"ng":0.0,"av":""},{"n":"Noah","h":"noahruzbeh","v":0,"g":0.0,"p":1,"a":["noah","noahruzbeh"],"ng":0.0,"av":""},{"n":"OALlegacykeepers","h":"tutneselegacykeepers","v":0,"g":0.0,"p":1,"a":["oallegacykeepers","tutneselegacykeepers"],"ng":0.0,"av":""},{"n":"OrganicallyUnique","h":"organicallyunique","v":0,"g":0.0,"p":1,"a":["organicallyunique"],"ng":0.0,"av":""},{"n":"Paty🫀🇪🇨","h":"paty.tapia04","v":0,"g":0.0,"p":1,"a":["paty","patytapia04"],"ng":0.0,"av":""},{"n":"Ponce Recomienda","h":"poncelorecomienda","v":0,"g":0.0,"p":3,"a":["poncerecomienda","poncelorecomienda"],"ng":0.0,"av":""},{"n":"Progress G💜💜 🇺🇸🇺🇸🇺🇸","h":"progressg.g","v":0,"g":0.0,"p":1,"a":["progressg","progressgg"],"ng":0.0,"av":""},{"n":"QUEEN GOGO BEAUTY WORLD LLC 🌏","h":"princesstazi237","v":0,"g":0.0,"p":1,"a":["queengogobeautyworldllc","princesstazi237"],"ng":0.0,"av":""},{"n":"Queen.lovesyou.2","h":"queen.lovesyou.2","v":0,"g":0.0,"p":2,"a":["queenlovesyou2"],"ng":0.0,"av":""},{"n":"RAINEY 🎀🩺 || NURSE + LIFE","h":"rainey.perez","v":0,"g":0.0,"p":1,"a":["raineynurselife","raineyperez"],"ng":0.0,"av":""},{"n":"RMAU SHOP1904","h":"rmaushop1904","v":0,"g":0.0,"p":1,"a":["rmaushop1904"],"ng":0.0,"av":""},{"n":"Rachael🩵Mama✨","h":"rachridg","v":0,"g":0.0,"p":1,"a":["rachaelmama","rachridg"],"ng":0.0,"av":""},{"n":"Rachel","h":"rachel1lin","v":0,"g":0.0,"p":2,"a":["rachel","rachel1lin"],"ng":0.0,"av":""},{"n":"Rachou♓️shello❣️","h":"rachou806","v":0,"g":0.0,"p":1,"a":["rachoushello","rachou806"],"ng":0.0,"av":""},{"n":"Ramona Bludau","h":"ramonabludau7","v":0,"g":0.0,"p":4,"a":["ramonabludau","ramonabludau7"],"ng":0.0,"av":""},{"n":"Rebecca","h":"rebeccatuesday","v":0,"g":0.0,"p":3,"a":["rebecca","rebeccatuesday"],"ng":0.0,"av":""},{"n":"Rebekah💖/under construction","h":"rebekah.nicole2","v":0,"g":0.0,"p":1,"a":["rebekahunderconstruction","rebekahnicole2"],"ng":0.0,"av":""},{"n":"Relia | Motherhood+Lifestyle","h":"iamrelia","v":0,"g":0.0,"p":1,"a":["reliamotherhoodlifestyle","iamrelia"],"ng":0.0,"av":""},{"n":"Reviews2lit","h":"brostacked","v":0,"g":0.0,"p":4,"a":["reviews2lit","brostacked"],"ng":0.0,"av":""},{"n":"Reyna latina 🫶🤩","h":"reynalatina.19","v":0,"g":0.0,"p":1,"a":["reynalatina","reynalatina19"],"ng":0.0,"av":""},{"n":"Rosa khadka","h":"07rosa5","v":0,"g":0.0,"p":1,"a":["rosakhadka","07rosa5"],"ng":0.0,"av":""},{"n":"Rosalbys","h":"soyrosalbystiktokshop","v":0,"g":0.0,"p":7,"a":["rosalbys","soyrosalbystiktokshop"],"ng":0.0,"av":""},{"n":"RosiiTipsBeauty","h":"rosiitipsbeauty","v":0,"g":0.0,"p":1,"a":["rosiitipsbeauty"],"ng":0.0,"av":""},{"n":"Sabrina Lane791❌🥉","h":"sabrinalane45","v":0,"g":0.0,"p":1,"a":["sabrinalane791","sabrinalane45"],"ng":0.0,"av":""},{"n":"Sam | TTS","h":"ssoendker15","v":0,"g":0.0,"p":3,"a":["samtts","ssoendker15"],"ng":0.0,"av":""},{"n":"Shaunakb03","h":"shaunakb03","v":0,"g":0.0,"p":1,"a":["shaunakb03"],"ng":0.0,"av":""},{"n":"Sheriece","h":"sheriecewebbcampb","v":0,"g":0.0,"p":1,"a":["sheriece","sheriecewebbcampb"],"ng":0.0,"av":""},{"n":"Silvana | UGC Creator","h":"silvananoleto.decor","v":0,"g":0.0,"p":28,"a":["silvanaugccreator","silvananoletodecor"],"ng":0.0,"av":""},{"n":"Sonia","h":"soniia.x3","v":0,"g":0.0,"p":1,"a":["sonia","soniiax3"],"ng":0.0,"av":""},{"n":"Sonia Argueta0872","h":"sonio.argueta.088","v":0,"g":0.0,"p":1,"a":["soniaargueta0872","sonioargueta088"],"ng":0.0,"av":""},{"n":"Sophia 🍂","h":"leddydeals","v":0,"g":0.0,"p":1,"a":["sophia","leddydeals"],"ng":0.0,"av":""},{"n":"Steff","h":"sweatconsteff","v":0,"g":0.0,"p":2,"a":["steff","sweatconsteff"],"ng":0.0,"av":""},{"n":"Stephanie 🖤🤍","h":"stellsmama1","v":0,"g":0.0,"p":1,"a":["stephanie","stellsmama1"],"ng":0.0,"av":""},{"n":"Stina Finds","h":"stinaspicks","v":0,"g":0.0,"p":1,"a":["stinafinds","stinaspicks"],"ng":0.0,"av":""},{"n":"StrongBoyMama💛😎🩵","h":"goulart928","v":0,"g":0.0,"p":2,"a":["strongboymama","goulart928"],"ng":0.0,"av":""},{"n":"Sumeeta","h":"sumeeta_b","v":0,"g":0.0,"p":1,"a":["sumeeta","sumeetab"],"ng":0.0,"av":""},{"n":"Sunnie Marie 🌀","h":"sunnie.marie017","v":0,"g":0.0,"p":1,"a":["sunniemarie","sunniemarie017"],"ng":0.0,"av":""},{"n":"Susan’s favorite things 💕","h":"sannb63","v":0,"g":0.0,"p":2,"a":["susansfavoritethings","sannb63"],"ng":0.0,"av":""},{"n":"Sweet and sassy❤️🔐💍❌","h":"sweetandsassy_1979","v":0,"g":0.0,"p":1,"a":["sweetandsassy","sweetandsassy1979"],"ng":0.0,"av":""},{"n":"TDean 🥉❌","h":"slickt31","v":0,"g":0.0,"p":1,"a":["tdean","slickt31"],"ng":0.0,"av":""},{"n":"Tae | Your Wellness Bestie 🌷","h":"glowwithtae","v":0,"g":0.0,"p":1,"a":["taeyourwellnessbestie","glowwithtae"],"ng":0.0,"av":""},{"n":"Tall Mikay 💕 | Tik Tok Shop","h":"mikaylafinds","v":0,"g":0.0,"p":1,"a":["tallmikaytiktokshop","mikaylafinds"],"ng":0.0,"av":""},{"n":"Tammie","h":"t_prose123","v":0,"g":0.0,"p":2,"a":["tammie","tprose123"],"ng":0.0,"av":""},{"n":"Tara","h":"tara_simpson","v":0,"g":0.0,"p":3,"a":["tara","tarasimpson"],"ng":0.0,"av":""},{"n":"Tati🥰","h":"katherinehernan102","v":0,"g":0.0,"p":4,"a":["tati","katherinehernan102"],"ng":0.0,"av":""},{"n":"Taybay ✝️💙🥉","h":"taybayyy17","v":0,"g":0.0,"p":2,"a":["taybay","taybayyy17"],"ng":0.0,"av":""},{"n":"The Beauty Plug","h":"theeebeautyplug","v":0,"g":0.0,"p":3,"a":["thebeautyplug","theeebeautyplug"],"ng":0.0,"av":""},{"n":"The Great Ages of Antiquity","h":"dinosaurdragonn","v":0,"g":0.0,"p":1,"a":["thegreatagesofantiquity","dinosaurdragonn"],"ng":0.0,"av":""},{"n":"The Joy in Things","h":"thejoyinthings","v":0,"g":0.0,"p":1,"a":["thejoyinthings"],"ng":0.0,"av":""},{"n":"TheModestLisa","h":"lspenny1","v":0,"g":0.0,"p":1,"a":["themodestlisa","lspenny1"],"ng":0.0,"av":""},{"n":"TikTokTy 💡","h":"tydyess7","v":0,"g":0.0,"p":1,"a":["tiktokty","tydyess7"],"ng":0.0,"av":""},{"n":"TikTokTy2","h":"tiktokty321","v":0,"g":0.0,"p":1,"a":["tiktokty2","tiktokty321"],"ng":0.0,"av":""},{"n":"Trishbru","h":"trishbru","v":0,"g":0.0,"p":1,"a":["trishbru"],"ng":0.0,"av":""},{"n":"TrueDevotion575_glp","h":"truedevotion575_glp","v":0,"g":0.0,"p":1,"a":["truedevotion575glp"],"ng":0.0,"av":""},{"n":"Turnburn_mamma","h":"turnburn_mamma","v":0,"g":0.0,"p":1,"a":["turnburnmamma"],"ng":0.0,"av":""},{"n":"Vlad’s finds💠","h":"vka_deals","v":0,"g":0.0,"p":1,"a":["vladsfinds","vkadeals"],"ng":0.0,"av":""},{"n":"Willow🏋️‍♀️🪽🦇💥💙","h":"wbgains","v":0,"g":0.0,"p":1,"a":["willow","wbgains"],"ng":0.0,"av":""},{"n":"Xx.Baby.Doll.xX","h":"xx.baby.doll.xx","v":0,"g":0.0,"p":2,"a":["xxbabydollxx"],"ng":0.0,"av":""},{"n":"Yaima","h":"yaima827","v":0,"g":0.0,"p":1,"a":["yaima","yaima827"],"ng":0.0,"av":""},{"n":"Yainety hogar y granja 💗","h":"thefishers0","v":0,"g":0.0,"p":1,"a":["yainetyhogarygranja","thefishers0"],"ng":0.0,"av":""},{"n":"Yaneth Garcia.","h":"skinybodyessential","v":0,"g":0.0,"p":1,"a":["yanethgarcia","skinybodyessential"],"ng":0.0,"av":""},{"n":"Young_granma","h":"young_grandma5","v":0,"g":0.0,"p":1,"a":["younggranma","younggrandma5"],"ng":0.0,"av":""},{"n":"ZULA","h":"5eeaann","v":0,"g":0.0,"p":1,"a":["zula","5eeaann"],"ng":0.0,"av":""},{"n":"alexandnickcars","h":"alexandnickcars","v":0,"g":0.0,"p":1,"a":["alexandnickcars"],"ng":0.0,"av":""},{"n":"allieandco.life","h":"allieandco.life","v":0,"g":0.0,"p":1,"a":["allieandcolife"],"ng":0.0,"av":""},{"n":"amberascontentcreator1","h":"amberascontentcreator1","v":0,"g":0.0,"p":1,"a":["amberascontentcreator1"],"ng":0.0,"av":""},{"n":"andrealoreh21|UGC✨","h":"andrealoreh218","v":0,"g":0.0,"p":1,"a":["andrealoreh21ugc","andrealoreh218"],"ng":0.0,"av":""},{"n":"angelyvargas3","h":"angely_vargas503","v":0,"g":0.0,"p":2,"a":["angelyvargas3","angelyvargas503"],"ng":0.0,"av":""},{"n":"ashleythesahmof6","h":"ashleythesahmof6","v":0,"g":0.0,"p":1,"a":["ashleythesahmof6"],"ng":0.0,"av":""},{"n":"autohub","h":"autohub247","v":0,"g":0.0,"p":1,"a":["autohub","autohub247"],"ng":0.0,"av":""},{"n":"avs","h":"avarixe","v":0,"g":0.0,"p":1,"a":["avs","avarixe"],"ng":0.0,"av":""},{"n":"besthealthfinds","h":"davidfnxyt","v":0,"g":0.0,"p":3,"a":["besthealthfinds","davidfnxyt"],"ng":0.0,"av":""},{"n":"bookrojas","h":"bookrojas","v":0,"g":0.0,"p":1,"a":["bookrojas"],"ng":0.0,"av":""},{"n":"caneli445","h":"caneli445","v":0,"g":0.0,"p":25,"a":["caneli445"],"ng":0.0,"av":""},{"n":"cgomy99","h":"cgomy99","v":0,"g":0.0,"p":1,"a":["cgomy99"],"ng":0.0,"av":""},{"n":"chasityfisher","h":"chasityfisher10","v":0,"g":0.0,"p":1,"a":["chasityfisher","chasityfisher10"],"ng":0.0,"av":""},{"n":"christytoddpeek","h":"christytoddpeek","v":0,"g":0.0,"p":1,"a":["christytoddpeek"],"ng":0.0,"av":""},{"n":"coltonhaynes","h":"coltonleehaynes","v":0,"g":0.0,"p":4,"a":["coltonhaynes","coltonleehaynes"],"ng":0.0,"av":""},{"n":"danygonzalezzu","h":"danygonzalezzu","v":0,"g":0.0,"p":1,"a":["danygonzalezzu"],"ng":0.0,"av":""},{"n":"darla 🩹","h":"garycomehome22","v":0,"g":0.0,"p":1,"a":["darla","garycomehome22"],"ng":0.0,"av":""},{"n":"davidyapss","h":"davidyapss","v":0,"g":0.0,"p":3,"a":["davidyapss"],"ng":0.0,"av":""},{"n":"digital_mag_","h":"digital_mag_","v":0,"g":0.0,"p":2,"a":["digitalmag"],"ng":0.0,"av":""},{"n":"discountcomp","h":"discountcomp","v":0,"g":0.0,"p":1,"a":["discountcomp"],"ng":0.0,"av":""},{"n":"edithc.t","h":"edithc.t","v":0,"g":0.0,"p":1,"a":["edithct"],"ng":0.0,"av":""},{"n":"emilsagarcia90","h":"emilsagarcia90","v":0,"g":0.0,"p":1,"a":["emilsagarcia90"],"ng":0.0,"av":""},{"n":"emily","h":"whiteferrarifreak","v":0,"g":0.0,"p":1,"a":["emily","whiteferrarifreak"],"ng":0.0,"av":""},{"n":"erisa","h":"doseofris","v":0,"g":0.0,"p":3,"a":["erisa","doseofris"],"ng":0.0,"av":""},{"n":"hikatbeauty","h":"katkoakoffee","v":0,"g":0.0,"p":1,"a":["hikatbeauty","katkoakoffee"],"ng":0.0,"av":""},{"n":"hot.findsss","h":"hot.findsss","v":0,"g":0.0,"p":3,"a":["hotfindsss"],"ng":0.0,"av":""},{"n":"isaiahs_items","h":"isaiahs_items","v":0,"g":0.0,"p":5,"a":["isaiahsitems"],"ng":0.0,"av":""},{"n":"its_ashleygrey2","h":"its_ashleygrey2","v":0,"g":0.0,"p":1,"a":["itsashleygrey2"],"ng":0.0,"av":""},{"n":"itz.nattty1","h":"itz.nattty1","v":0,"g":0.0,"p":1,"a":["itznattty1"],"ng":0.0,"av":""},{"n":"janiece 💕","h":"_.jaaniiece","v":0,"g":0.0,"p":1,"a":["janiece","jaaniiece"],"ng":0.0,"av":""},{"n":"jordan leshell ✰","h":"jordannleshell","v":0,"g":0.0,"p":1,"a":["jordanleshell","jordannleshell"],"ng":0.0,"av":""},{"n":"juana archaga","h":"juana.archaga","v":0,"g":0.0,"p":2,"a":["juanaarchaga"],"ng":0.0,"av":""},{"n":"jucorreashop","h":"jucorreashop","v":0,"g":0.0,"p":1,"a":["jucorreashop"],"ng":0.0,"av":""},{"n":"julieta bloom","h":"julieta_bloom","v":0,"g":0.0,"p":1,"a":["julietabloom"],"ng":0.0,"av":""},{"n":"keySheree","h":"keysheree617","v":0,"g":0.0,"p":2,"a":["keysheree","keysheree617"],"ng":0.0,"av":""},{"n":"kiss priss","h":"prissilaarmenta","v":0,"g":0.0,"p":1,"a":["kisspriss","prissilaarmenta"],"ng":0.0,"av":""},{"n":"lazo0026","h":"lazo0026","v":0,"g":0.0,"p":1,"a":["lazo0026"],"ng":0.0,"av":""},{"n":"lifevshop","h":"lifevshop","v":0,"g":0.0,"p":4,"a":["lifevshop"],"ng":0.0,"av":""},{"n":"longisland_girl","h":"longisland_girl","v":0,"g":0.0,"p":1,"a":["longislandgirl"],"ng":0.0,"av":""},{"n":"marjoriedesdecero","h":"marjoriedesdecero","v":0,"g":0.0,"p":1,"a":["marjoriedesdecero"],"ng":0.0,"av":""},{"n":"maycewcarter","h":"maycewcarter","v":0,"g":0.0,"p":1,"a":["maycewcarter"],"ng":0.0,"av":""},{"n":"mercercaiden","h":"mercercaiden","v":0,"g":0.0,"p":1,"a":["mercercaiden"],"ng":0.0,"av":""},{"n":"miranda","h":"mirandawaidler","v":0,"g":0.0,"p":1,"a":["miranda","mirandawaidler"],"ng":0.0,"av":""},{"n":"myasiachanel","h":"myasiachanel","v":0,"g":0.0,"p":1,"a":["myasiachanel"],"ng":0.0,"av":""},{"n":"nasroali277","h":"nasroali277","v":0,"g":0.0,"p":1,"a":["nasroali277"],"ng":0.0,"av":""},{"n":"qazshtvauqq","h":"qazshtvauqq","v":0,"g":0.0,"p":7,"a":["qazshtvauqq"],"ng":0.0,"av":""},{"n":"queenofbambili","h":"queenofbambili","v":0,"g":0.0,"p":1,"a":["queenofbambili"],"ng":0.0,"av":""},{"n":"reviewsbyvon","h":"von2xreviews","v":0,"g":0.0,"p":1,"a":["reviewsbyvon","von2xreviews"],"ng":0.0,"av":""},{"n":"samithebami2026","h":"samithebami2026","v":0,"g":0.0,"p":3,"a":["samithebami2026"],"ng":0.0,"av":""},{"n":"shoppingwithfaithh","h":"shoppingwithfaithh","v":0,"g":0.0,"p":2,"a":["shoppingwithfaithh"],"ng":0.0,"av":""},{"n":"simply me","h":"lazaraperez93","v":0,"g":0.0,"p":1,"a":["simplyme","lazaraperez93"],"ng":0.0,"av":""},{"n":"soniaargueta123","h":"soniaargueta123","v":0,"g":0.0,"p":1,"a":["soniaargueta123"],"ng":0.0,"av":""},{"n":"true_floridian_girl","h":"true_floridian_girl","v":0,"g":0.0,"p":1,"a":["truefloridiangirl"],"ng":0.0,"av":""},{"n":"user01534923747","h":"jdlmoneyy","v":0,"g":0.0,"p":1,"a":["user01534923747","jdlmoneyy"],"ng":0.0,"av":""},{"n":"user11859702848","h":"ingridrosibell","v":0,"g":0.0,"p":1,"a":["user11859702848","ingridrosibell"],"ng":0.0,"av":""},{"n":"user17587401575","h":"angelit_glowup","v":0,"g":0.0,"p":5,"a":["user17587401575","angelitglowup"],"ng":0.0,"av":""},{"n":"user18412365981","h":"mariarebolled_","v":0,"g":0.0,"p":1,"a":["user18412365981","mariarebolled"],"ng":0.0,"av":""},{"n":"user40440557647","h":"poderosodios1961","v":0,"g":0.0,"p":1,"a":["user40440557647","poderosodios1961"],"ng":0.0,"av":""},{"n":"user55509170379","h":"g7genx","v":0,"g":0.0,"p":3,"a":["user55509170379","g7genx"],"ng":0.0,"av":""},{"n":"user55919675632","h":"cocos.shop52","v":0,"g":0.0,"p":6,"a":["user55919675632","cocosshop52"],"ng":0.0,"av":""},{"n":"user58455381906","h":"jessgonz0100","v":0,"g":0.0,"p":29,"a":["user58455381906","jessgonz0100"],"ng":0.0,"av":""},{"n":"user71722044251","h":"239.ludiee","v":0,"g":0.0,"p":1,"a":["user71722044251","239ludiee"],"ng":0.0,"av":""},{"n":"user74424891481","h":"filmsandfitness","v":0,"g":0.0,"p":4,"a":["user74424891481","filmsandfitness"],"ng":0.0,"av":""},{"n":"yendyfabre","h":"yendyfabre","v":0,"g":0.0,"p":2,"a":["yendyfabre"],"ng":0.0,"av":""},{"n":"єℓ ¢нυρєтє","h":"chupete_25","v":0,"g":0.0,"p":1,"a":["chupete25"],"ng":0.0,"av":""},{"n":"່","h":"ttsshopfinds","v":0,"g":0.0,"p":1,"a":["ttsshopfinds"],"ng":0.0,"av":""},{"n":"ᥫ᭡.ִֶָ𓂃𝒢𝓇𝒾𝓏💋ྀིྀི❀🫧","h":"griz95","v":0,"g":0.0,"p":1,"a":["griz95"],"ng":0.0,"av":""},{"n":"⋆𐙚₊˚⊹♡ Andrea 𐙚₊˚⊹♡","h":"andreaadelcid","v":0,"g":0.0,"p":1,"a":["andrea","andreaadelcid"],"ng":0.0,"av":""},{"n":"☝️","h":"iloveshoppping0","v":0,"g":0.0,"p":2,"a":["iloveshoppping0"],"ng":0.0,"av":""},{"n":"♥️💙la_gitana_delbombon🍫","h":"tu_gitanita_bombon","v":0,"g":0.0,"p":1,"a":["lagitanadelbombon","tugitanitabombon"],"ng":0.0,"av":""},{"n":"✨ 𝖬𝗂𝗅𝗄𝖺 ✨","h":"milkamirandariver","v":0,"g":0.0,"p":1,"a":["milkamirandariver"],"ng":0.0,"av":""},{"n":"✨️Breath of Fresh Air🌬✨️","h":"sprayaholick","v":0,"g":0.0,"p":1,"a":["breathoffreshair","sprayaholick"],"ng":0.0,"av":""},{"n":"✨💎 BENDECIDA RACHEL 💎✨","h":"bendecida1millon","v":0,"g":0.0,"p":1,"a":["bendecidarachel","bendecida1millon"],"ng":0.0,"av":""},{"n":"✨🛍️ 𝐇𝐈𝐋𝐋𝐀𝐑𝐘 🛍️✨","h":"hillaryfash","v":0,"g":0.0,"p":1,"a":["hillaryfash"],"ng":0.0,"av":""},{"n":"❌Marla❌","h":"marlasikes","v":0,"g":0.0,"p":2,"a":["marla","marlasikes"],"ng":0.0,"av":""},{"n":"꧁🫶ᴋᴀʀᴇɴᴄɪᴛᴀ⁸⁸🌊🩺","h":"karenciita1988","v":0,"g":0.0,"p":1,"a":["karenciita1988"],"ng":0.0,"av":""},{"n":"𝐼𝒮𝒜𝐵𝐸𝐿🤎","h":"isaperez0105","v":0,"g":0.0,"p":1,"a":["isaperez0105"],"ng":0.0,"av":""},{"n":"𝑀𝑖𝑛𝑎♡","h":"minalopez8","v":0,"g":0.0,"p":1,"a":["minalopez8"],"ng":0.0,"av":""},{"n":"𝓡𝓪𝓮𝓵𝔂𝓷 ♡","h":"yuhh.raelyn","v":0,"g":0.0,"p":1,"a":["yuhhraelyn"],"ng":0.0,"av":""},{"n":"🇲🇽🦁ClaudiaDejauregui🐎","h":"lacocinadeclaudia2025","v":0,"g":0.0,"p":1,"a":["claudiadejauregui","lacocinadeclaudia2025"],"ng":0.0,"av":""},{"n":"🇺🇸𝐈𝐁𝐄𝐓𝐇 𝐆𝐀𝐑𝐂𝐈́𝐀🦂","h":"ibethgarcia2122","v":0,"g":0.0,"p":1,"a":["ibethgarcia2122"],"ng":0.0,"av":""},{"n":"🌹BELLA🌻💋","h":"durmientebella14","v":0,"g":0.0,"p":1,"a":["bella","durmientebella14"],"ng":0.0,"av":""},{"n":"🌺 𝒥𝒶𝓈𝓂𝒾𝓃𝒶 🌺","h":"jaasmiinaa7","v":0,"g":0.0,"p":1,"a":["jaasmiinaa7"],"ng":0.0,"av":""},{"n":"🎀Marr🎀","h":"lifewmeme26","v":0,"g":0.0,"p":1,"a":["marr","lifewmeme26"],"ng":0.0,"av":""},{"n":"🏋‍♀💎Johanny Mendez 💎🏋‍♀","h":"johanny.mendez4","v":0,"g":0.0,"p":1,"a":["johannymendez","johannymendez4"],"ng":0.0,"av":""},{"n":"🐻‍❄️✨","h":"nicfoundit4","v":0,"g":0.0,"p":1,"a":["nicfoundit4"],"ng":0.0,"av":""},{"n":"👆","h":"","v":0,"g":0.0,"p":7,"a":["sjfyp"],"ng":0.0,"av":""},{"n":"💜✝️NanaStacey✝️💜","h":"sthrone1","v":0,"g":0.0,"p":1,"a":["nanastacey","sthrone1"],"ng":0.0,"av":""},{"n":"💥💜🦋Barbie💥","h":"barbie15338","v":0,"g":0.0,"p":1,"a":["barbie","barbie15338"],"ng":0.0,"av":""},{"n":"🥀 👄 Talk With Ms Trish 🥀","h":"peacefully_content_trish","v":0,"g":0.0,"p":1,"a":["talkwithmstrish","peacefullycontenttrish"],"ng":0.0,"av":""},{"n":"🦋Ariana🦋🥰❤️😘","h":"delcamefene6","v":0,"g":0.0,"p":1,"a":["ariana","delcamefene6"],"ng":0.0,"av":""},{"n":"🦋Cece🦋","h":"call_me_cece11","v":0,"g":0.0,"p":1,"a":["cece","callmecece11"],"ng":0.0,"av":""},{"n":"🦋Indy S Queen🦋","h":"indykz","v":0,"g":0.0,"p":1,"a":["indysqueen","indykz"],"ng":0.0,"av":""},{"n":"🦋Maryo💜","h":"maryo83blanco81","v":0,"g":0.0,"p":1,"a":["maryo","maryo83blanco81"],"ng":0.0,"av":""},{"n":"🪷Tulsha🦋","h":"tulshaprasi36","v":0,"g":0.0,"p":1,"a":["tulsha","tulshaprasi36"],"ng":0.0,"av":""},{"n":"🫧 Tadeo 💫","h":"tadeo.selects","v":0,"g":0.0,"p":1,"a":["tadeo","tadeoselects"],"ng":0.0,"av":""}];
+var INDEX = {};
+function normKey(s){
+  return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^@/, '').replace(/[^a-z0-9]/g, '');
+}
+function keysOf(d){
+  var ks = (d.a || []).slice();
+  if(d.h) ks.push(d.h);
+  ks.push(d.n);
+  return ks.map(normKey).filter(Boolean);
+}
+DATA.forEach(function(d, i){
+  keysOf(d).forEach(function(k){ if(!(k in INDEX)) INDEX[k] = i; });
+});
+function findCreator(raw){
+  var k = normKey(raw);
+  if(!k) return null;
+  if(k in INDEX) return DATA[INDEX[k]];
+  var best = null;
+  DATA.forEach(function(d){
+    keysOf(d).forEach(function(a){
+      if(a.indexOf(k) === 0 || k.indexOf(a) === 0){
+        if(!best || d.g > best.g) best = d;
+      }
+    });
+  });
+  if(best) return best;
+  DATA.forEach(function(d){
+    keysOf(d).forEach(function(a){
+      if(a.indexOf(k) > -1){
+        if(!best || d.g > best.g) best = d;
+      }
+    });
+  });
+  return best;
+}
+function plainName(name){
+  return (name || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2B00}-\u{2BFF}]/gu, '').trim();
+}
+function initials(name){
+  var w = (name || '').replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/ +/);
+  var a = w[0] ? w[0][0] : '', b = w[1] ? w[1][0] : '';
+  return (a + b).toUpperCase();
+}
+function avatarHtml(d, cls){
+  if(d && d.av) return '<img class="av ' + (cls || '') + '" src="' + d.av + '" alt="" loading="lazy">';
+  return '<span class="av-fb ' + (cls || '') + '">' + esc(initials(d ? d.n : '')) + '</span>';
+}
+function money(n){
+  return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+/* reward tiers: GMV is strict ">", posts are ">=". Both count November only. */
+var TIERS = [
+  {gmv:300,  posts:5,  amt:100},
+  {gmv:500,  posts:7,  amt:150},
+  {gmv:1000, posts:10, amt:300},
+  {gmv:2000, posts:14, amt:500},
+  {gmv:5000, posts:17, amt:1000}
+];
+function tierHit(d, t){ return d.ng > t.gmv && d.v >= t.posts; }
+function rewardOf(d){
+  var earned = null, next = null;
+  TIERS.forEach(function(t){ if(tierHit(d, t)) earned = t; });
+  for(var i = 0; i < TIERS.length; i++){ if(!tierHit(d, TIERS[i])){ next = TIERS[i]; break; } }
+  return {earned: earned, next: next};
+}
+function rewardBlock(d){
+  var r = rewardOf(d);
+  if(r.earned){
+    return '<div class="reward-banner">' +
+      '<div class="rb-ico">\uD83C\uDF89</div>' +
+      '<div><div class="rb-title">Congratulations \u2014 you unlocked the $' + r.earned.amt + ' reward!</div>' +
+      '<div class="rb-sub">Your November numbers clear the &gt;$' + r.earned.gmv.toLocaleString('en-US') + ' GMV + ' + r.earned.posts + '-post tier (' +
+        money(d.ng) + ' November GMV, ' + d.v + ' posts). Keep posting \u2014 higher tiers are still open through Nov 30.</div></div>' +
+    '</div>';
+  }
+  if(!r.next) return '';
+  if(!d.v && !d.ng) return '';
+  var parts = [];
+  if(d.ng <= r.next.gmv) parts.push('clear $' + r.next.gmv.toLocaleString('en-US') + ' November GMV (now ' + money(d.ng) + ')');
+  if(d.v < r.next.posts) parts.push('reach ' + r.next.posts + ' posts (now ' + d.v + ')');
+  if(!parts.length) return '';
+  return '<div class="reward-progress"><span class="rp-dot"></span><span>Next tier <b>$' + r.next.amt + '</b>: ' + parts.join(' and ') + '.</span></div>';
+}
+
+/* ===== rolling top 5 ===== */
+(function(){
+  var track = document.getElementById('tickTrack');
+  if(!track) return;
+  var top5 = DATA.slice().sort(function(a,b){ return b.g - a.g; }).slice(0,5);
+  function card(d, rank){
+    return '<button type="button" class="rank-card' + (rank === 1 ? ' top1' : '') + '" data-k="' + (d.h || d.n).replace(/"/g,'&quot;') + '">' +
+      '<div class="rank-top">' + avatarHtml(d) + '<div class="rank-id"><div class="rank-name">' + esc(plainName(d.n) || d.n) + '</div>' +
+        '<div class="rank-h">' + esc(d.h || normKey(d.n)) + '</div></div>' +
+        '<span class="rank-no">' + rank + '</span></div>' +
+      '<div class="rank-nums">' +
+        '<div class="rank-num"><b>' + d.v + '</b><span>Videos</span></div>' +
+        '<div class="rank-num"><b>' + money(d.g) + '</b><span>GMV</span></div>' +
+      '</div>' +
+    '</button>';
+  }
+  var set = top5.map(function(d,i){ return card(d, i+1); }).join('');
+  track.innerHTML = '<div class="tick-set">' + set + '</div><div class="tick-set" aria-hidden="true">' + set + '</div>';
+  track.querySelectorAll('.rank-card').forEach(function(el, i){
+    el.addEventListener('click', function(){
+      var d = top5[i % 5];
+      input.value = d.h || d.n;
+      form.dispatchEvent(new Event('submit'));
+    });
+  });
+})();
+
+
+/* ===== toast ===== */
+var toastEl = document.getElementById('toast');
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+}
+
+/* ===== stats lookup ===== */
+var form = document.getElementById('lookupForm');
+var input = document.getElementById('handleInput');
+var result = document.getElementById('lookupResult');
+
+function esc(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var h = input.value.trim();
+  if(!h){
+    toast('Enter your TikTok handle first');
+    input.focus();
+    return;
+  }
+  var row = findCreator(h);
+  if(row){
+    result.innerHTML =
+      '<div class="res-head">' + avatarHtml(row) +
+        '<div class="res-id"><div class="handle">' + esc(row.h || row.n) + '</div>' +
+        (row.h ? '<div class="handle-sub">' + esc(row.n) + '</div>' : '') + '</div>' +
+      '</div>' +
+      '<div class="stat-grid">' +
+        '<div class="stat-box"><div class="num">' + row.v + '</div><div class="lbl">Videos in November</div></div>' +
+        '<div class="stat-box"><div class="num">' + money(row.g) + '</div><div class="lbl">GMV (all-time)</div></div>' +
+      '</div>' +
+      '<div class="stat-note">Video count includes only posts from Nov 1, 2026 onward. GMV above is all-time, including videos posted before November; reward tiers below are judged on November GMV.</div>' +
+      rewardBlock(row) +
+      (row.h ? '<a class="stat-link" href="https://www.tiktok.com/@' + esc(row.h) + '" target="_blank" rel="noopener">Open profile on TikTok</a>' : '');
+  } else {
+    result.innerHTML =
+      '<div class="handle">' + esc(h.replace(/^@/,'')) + '</div>' +
+      '<div class="pending">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>' +
+        '<p><strong>We could not find that handle in this batch.</strong>Try the exact TikTok handle (for example @mayamakesgutscience) or the creator name as it appears on TikTok. Stats refresh with each new data batch.</p>' +
+      '</div>';
+  }
+  result.classList.remove('show');
+  void result.offsetWidth;
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+
+/* ===== coin rain (plays once on entry) ===== */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var rain = document.getElementById('rain');
+  var count = 26;
+  for(var i=0;i<count;i++){
+    (function(){
+      var c = document.createElement('span');
+      c.className = 'coin';
+      c.textContent = '$';
+      var size = 22 + Math.random()*18;
+      c.style.width = size + 'px';
+      c.style.height = size + 'px';
+      c.style.fontSize = (size*0.42) + 'px';
+      c.style.left = (Math.random()*100) + '%';
+      c.style.animationDuration = (2.4 + Math.random()*2.4) + 's';
+      c.style.animationDelay = (Math.random()*1.4) + 's';
+      rain.appendChild(c);
+      var t = setTimeout(function(){
+        if(c.parentNode) c.parentNode.removeChild(c);
+      }, 9000);
+      if(c._t) clearTimeout(c._t); c._t = t;
+    })();
+  }
+})();
+</script>
+</body>
+</html>
