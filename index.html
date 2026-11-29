@@ -112,14 +112,23 @@
   .hero .hint{margin-top:14px;font-size:.8rem;color:rgba(255,255,255,.62)}
   .hero .hint a{color:#FFD37E;font-weight:700;border-bottom:1px solid rgba(255,211,126,.45)}
 
-  /* ===== snow ===== */
-  .snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-  .flake{position:absolute;top:-24px;color:#fff;opacity:.75;animation:snowfall linear forwards;text-shadow:0 0 6px rgba(255,255,255,.5)}
+  /* ===== snow (inside hero) ===== */
+  .snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+  .flake{position:absolute;top:-26px;color:#fff;opacity:.85;animation:snowfall linear infinite;text-shadow:0 0 8px rgba(255,255,255,.55)}
+  .flake.big{filter:drop-shadow(0 0 6px rgba(255,255,255,.65))}
   @keyframes snowfall{
-    0%{transform:translate3d(0,-10px,0) rotate(0deg);opacity:0}
-    10%{opacity:.8}
-    100%{transform:translate3d(26px,104vh,0) rotate(220deg);opacity:.2}
+    0%{transform:translate3d(0,-14px,0) rotate(0deg);opacity:0}
+    8%{opacity:1}
+    100%{transform:translate3d(var(--dx,24px),700px,0) rotate(220deg);opacity:.15}
   }
+
+  /* ===== christmas trees ===== */
+  .trees{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .tree{position:absolute;bottom:5px;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.35))}
+  .tree-l{left:-16px;width:156px}
+  .tree-r{right:-16px;width:140px;transform:scaleX(-1)}
+  .tree-star{filter:drop-shadow(0 0 7px rgba(246,196,83,.85))}
+  @media(max-width:999px){.trees{display:none}}
 
   /* ===== section base ===== */
   .sec{max-width:1080px;margin:0 auto;padding:34px 16px}
@@ -319,8 +328,6 @@
 </head>
 <body>
 
-<div class="snow" id="snow" aria-hidden="true"></div>
-
 <!-- ===== top nav ===== -->
 <nav class="nav">
   <div class="nav-in">
@@ -338,6 +345,49 @@
 
 <!-- ===== hero ===== -->
 <div class="hero-wrap">
+  <div class="trees" aria-hidden="true">
+    <svg class="tree tree-l" viewBox="0 0 140 216">
+      <ellipse cx="70" cy="205" rx="56" ry="8" fill="#fff" opacity=".16"/>
+      <rect x="62" y="178" width="16" height="28" rx="4" fill="#7A4A2A"/>
+      <path d="M70 18 L104 80 H36 Z" fill="#35A96F"/>
+      <path d="M70 56 L116 130 H24 Z" fill="#2C9B63"/>
+      <path d="M70 98 L130 186 H10 Z" fill="#228A57"/>
+      <path d="M37 79 q8.5 -6 17 0 t17 0 t17 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".92"/>
+      <path d="M25 129 q11.5 -7 23 0 t23 0 t23 0 t23 0" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".92"/>
+      <path d="M11 185 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".92"/>
+      <circle cx="52" cy="112" r="4" fill="#C5283D"/>
+      <circle cx="88" cy="119" r="3.4" fill="#F5A623"/>
+      <circle cx="44" cy="160" r="4.4" fill="#F5A623"/>
+      <circle cx="96" cy="170" r="4" fill="#C5283D"/>
+      <circle cx="70" cy="141" r="4.2" fill="#F5A623"/>
+      <circle cx="60" cy="96" r="2.2" fill="#FFE2AE" opacity=".9"/>
+      <circle cx="84" cy="104" r="2" fill="#FFE2AE" opacity=".8"/>
+      <circle cx="30" cy="150" r="2" fill="#FFE2AE" opacity=".75"/>
+      <circle cx="110" cy="156" r="2" fill="#FFE2AE" opacity=".75"/>
+      <path class="tree-star" d="M70 2 l4.6 11.4 12.2 .9 -9.3 8 2.9 12 -10.4 -6.4 -10.4 6.4 2.9 -12 -9.3 -8 12.2 -.9z" fill="#F6C453"/>
+    </svg>
+    <svg class="tree tree-r" viewBox="0 0 140 216">
+      <ellipse cx="70" cy="205" rx="54" ry="8" fill="#fff" opacity=".14"/>
+      <rect x="62" y="178" width="16" height="28" rx="4" fill="#7A4A2A"/>
+      <path d="M70 24 L102 84 H38 Z" fill="#31A26B"/>
+      <path d="M70 60 L114 132 H26 Z" fill="#2A9660"/>
+      <path d="M70 100 L128 186 H12 Z" fill="#218856"/>
+      <path d="M39 83 q8 -6 16 0 t16 0 t16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <path d="M27 131 q11 -7 22 0 t22 0 t22 0 t22 0" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <path d="M13 185 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+      <circle cx="58" cy="116" r="4" fill="#F5A623"/>
+      <circle cx="90" cy="122" r="3.4" fill="#C5283D"/>
+      <circle cx="48" cy="162" r="4.2" fill="#C5283D"/>
+      <circle cx="94" cy="168" r="4" fill="#F5A623"/>
+      <circle cx="68" cy="146" r="4" fill="#C5283D"/>
+      <circle cx="56" cy="100" r="2" fill="#FFE2AE" opacity=".85"/>
+      <circle cx="88" cy="108" r="2.2" fill="#FFE2AE" opacity=".9"/>
+      <circle cx="34" cy="152" r="2" fill="#FFE2AE" opacity=".75"/>
+      <circle cx="108" cy="160" r="2" fill="#FFE2AE" opacity=".75"/>
+      <path class="tree-star" d="M70 8 l4.4 10.9 11.7 .9 -8.9 7.7 2.8 11.5 -10 -6.1 -10 6.1 2.8 -11.5 -8.9 -7.7 11.7 -.9z" fill="#F6C453"/>
+    </svg>
+  </div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="lights" aria-hidden="true"></div>
   <header class="hero">
     <div class="kicker">December Challenge · Dec 1 – Dec 31</div>
@@ -689,17 +739,18 @@ form.addEventListener('submit', function(e){
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var layer = document.getElementById('snow');
   var glyphs = ['\u2744', '\u2745', '\u2746', '\u2726'];
-  var n = window.innerWidth < 720 ? 18 : 34;
+  var n = window.innerWidth < 720 ? 30 : 58;
   for(var i = 0; i < n; i++){
     var f = document.createElement('span');
-    f.className = 'flake';
+    f.className = 'flake' + (Math.random() > 0.72 ? ' big' : '');
     f.textContent = glyphs[i % glyphs.length];
-    var size = 9 + Math.random() * 13;
-    f.style.left = (Math.random() * 100) + '%';
+    var size = 8 + Math.random() * 15;
+    f.style.left = (Math.random() * 102 - 1) + '%';
     f.style.fontSize = size.toFixed(1) + 'px';
-    f.style.opacity = (0.28 + Math.random() * 0.45).toFixed(2);
-    f.style.animationDuration = (9 + Math.random() * 12).toFixed(1) + 's';
-    f.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
+    f.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+    f.style.setProperty('--dx', (Math.random() * 70 - 34).toFixed(0) + 'px');
+    f.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+    f.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
     layer.appendChild(f);
   }
 })();
