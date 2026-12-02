@@ -120,6 +120,12 @@
     .hero{padding-top:20px}
     .logo small{display:none}
   }
+  @media(max-width:480px){
+    .nav-in{flex-wrap:wrap;gap:8px}
+    .nav .spacer{display:none}
+    .tabs{width:100%;display:flex;justify-content:space-between}
+    .tab{padding:7px 10px}
+  }
   @media(max-width:379px){.tiers{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .period .dot{animation:none}.flake{display:none}}
 </style>
