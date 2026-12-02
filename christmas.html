@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wonder Christmas Views Challenge · WonderBiotics</title>
+<meta name="description" content="Daily Fiber Mix creator challenge, Dec 1 – Dec 31, 2026 EST. Views milestone cash rewards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E4D2E'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='800' text-anchor='middle' fill='%23FFD37E' font-family='-apple-system,sans-serif'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F6F7F3; --card:#FFFFFF; --ink:#1D1D1F; --ink2:#6E6E73;
+    --gold:#F5A623; --gold-d:#B8791A; --gold-soft:#FEF3E2;
+    --red:#C5283D; --red-d:#8E1B29; --red-soft:#FDECEE;
+    --pine:#0E4D2E; --pine-d:#082F1C; --pine-soft:#E6F2EA;
+    --cream:#FFF9F2; --line:rgba(0,0,0,.08);
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+    --r:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(246,247,243,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+  .logo-badge{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--pine),#1B7A48);display:grid;place-items:center;color:#FFD37E;font-weight:800;font-size:.95rem}
+  .logo small{display:block;font-weight:600;font-size:.68rem;color:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+  .nav .spacer{flex:1}
+  .tabs{display:inline-flex;background:rgba(0,0,0,.055);border-radius:999px;padding:3px;gap:2px}
+  .tab{font-size:.8rem;font-weight:800;padding:7px 13px;border-radius:999px;color:var(--ink2);white-space:nowrap;transition:background .15s ease,color .15s ease}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:#fff;color:var(--pine);box-shadow:0 2px 8px rgba(0,0,0,.10)}
+  .btn-pill{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font-family:inherit;background:var(--ink);color:#fff;font-size:.86rem;font-weight:700;padding:9px 18px;border-radius:999px;transition:transform .15s ease,opacity .15s ease}
+  .btn-pill:active{transform:scale(.97)}
+  .btn-pill.pine{background:linear-gradient(135deg,#1B7A48,var(--pine));box-shadow:0 6px 16px rgba(14,77,46,.28)}
+  .ribbon{height:5px;background:linear-gradient(90deg,var(--red),#E8637A 30%,var(--gold) 62%,#1B7A48 100%)}
+  .hero-wrap{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 50% -8%,rgba(245,166,35,.20),transparent 60%),radial-gradient(700px 380px at 12% 10%,rgba(197,40,61,.20),transparent 62%),linear-gradient(170deg,var(--pine) 0%,var(--pine-d) 100%);color:#fff;padding-bottom:8px}
+  .lights{height:18px;background:radial-gradient(circle at 7px 6px,#FFD37E 0 3px,transparent 3.4px) 0 0/24px 18px repeat-x,radial-gradient(circle at 7px 6px,#FF7A7A 0 3px,transparent 3.4px) 12px 0/24px 18px repeat-x,radial-gradient(circle at 7px 6px,#8FE3AE 0 3px,transparent 3.4px) 6px 0/24px 18px repeat-x;opacity:.9;margin-top:2px}
+  .hero{max-width:1080px;margin:0 auto;padding:26px 16px 44px;text-align:center;position:relative;z-index:2}
+  .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFE2AE;background:rgba(245,166,35,.14);border:1px solid rgba(245,166,35,.38);padding:7px 16px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.3rem,6.6vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;background:linear-gradient(105deg,#FFFFFF 18%,#FFD37E 52%,#FFF3D6 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1 .star{display:block;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:800;letter-spacing:.2em;margin-top:10px;color:#CDEBD8;background:none;-webkit-text-fill-color:#CDEBD8}
+  .hero .tag{margin:16px auto 0;max-width:660px;font-size:clamp(1rem,2.1vw,1.14rem);color:rgba(255,255,255,.82);font-weight:500}
+  .hero .tag strong{color:#fff;font-weight:700}
+  .hero .period{margin:20px auto 0;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);border-radius:999px;padding:9px 20px;font-size:.9rem;font-weight:700;color:#fff}
+  .hero .period .dot{width:9px;height:9px;border-radius:50%;background:#FFD37E;box-shadow:0 0 0 4px rgba(255,211,126,.20);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,211,126,.26)}50%{box-shadow:0 0 0 8px rgba(255,211,126,.06)}}
+  .hero .hint{margin-top:14px;font-size:.8rem;color:rgba(255,255,255,.62)}
+  .snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+  .flake{position:absolute;top:-26px;color:#fff;opacity:.85;animation:snowfall linear infinite;text-shadow:0 0 8px rgba(255,255,255,.55)}
+  .flake.big{filter:drop-shadow(0 0 6px rgba(255,255,255,.65))}
+  @keyframes snowfall{0%{transform:translate3d(0,-14px,0) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translate3d(var(--dx,24px),700px,0) rotate(220deg);opacity:.15}}
+  .trees{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .tree{position:absolute;bottom:5px;height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.35))}
+  .tree-l{left:-16px;width:156px}
+  .tree-r{right:-16px;width:140px;transform:scaleX(-1)}
+  .tree-star{filter:drop-shadow(0 0 7px rgba(246,196,83,.85))}
+  @media(max-width:999px){.tree-l{width:74px;left:2px;bottom:8px}.tree-r{width:72px;right:2px;bottom:8px}.hero{padding-bottom:122px}}
+  .product{max-width:1080px;margin:0 auto;padding:30px 16px 6px}
+  .product-card{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;flex-wrap:wrap}
+  .product-card .p-ico{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--pine-soft);color:var(--pine)}
+  .product-card .p-ico svg{width:28px;height:28px}
+  .product-card .p-txt{flex:1;min-width:200px}
+  .product-card .p-txt b{display:block;font-size:1.02rem;letter-spacing:-.01em}
+  .product-card .p-txt span{font-size:.84rem;color:var(--ink2)}
+  .sec{max-width:1080px;margin:0 auto;padding:34px 16px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+  .sec-head h2{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+  .sec-head h2 svg{width:21px;height:21px;flex:0 0 auto}
+  .sec-head .en{font-size:.8rem;font-weight:700;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+  .sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+  .tier::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red),#E8637A 55%,var(--gold))}
+  .tier .t-name{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  .tier .t-views{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .tier .t-posts{font-size:.8rem;color:var(--ink2);font-weight:600}
+  .tier .reward{margin-top:8px;align-self:flex-start;font-size:.85rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--red),var(--red-d));border-radius:999px;padding:6px 14px;box-shadow:0 4px 12px rgba(197,40,61,.26)}
+  .tier.best{border-color:rgba(245,166,35,.5);background:linear-gradient(180deg,#FFFDF7,#fff)}
+  .tier.best::before{background:linear-gradient(90deg,var(--gold),#FFD37E)}
+  .tier.best .reward{background:linear-gradient(135deg,#F5A623,#C98200);box-shadow:0 4px 12px rgba(245,166,35,.32)}
+  .tiers-note{margin-top:12px;font-size:.82rem;color:var(--ink2)}
+  .grow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .grow-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 18px;display:flex;gap:14px;align-items:flex-start}
+  .grow-card .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--pine-soft);color:var(--pine)}
+  .grow-card .ic svg{width:20px;height:20px}
+  .grow-card p{font-size:.9rem}
+  .grow-card p b{display:block;margin-bottom:3px}
+  .grow-strip{margin-top:12px;background:linear-gradient(120deg,var(--pine),#1B7A48);color:#fff;border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1rem;box-shadow:0 10px 24px rgba(14,77,46,.22);text-align:center}
+  .grow-strip svg{width:20px;height:20px;flex:0 0 auto}
+  .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .info-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:flex;gap:14px;align-items:flex-start}
+  .info-item .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--pine-soft);color:var(--pine)}
+  .info-item .ic svg{width:20px;height:20px}
+  .info-item p{font-size:.9rem}
+  .info-item p b{display:block;margin-bottom:3px}
+  .brief-strip{max-width:1080px;margin:0 auto;padding:0 16px 8px}
+  .brief-inner{background:linear-gradient(120deg,#FFF6E2,#FFFDF7);border:1px solid rgba(245,166,35,.32);border-radius:var(--r);padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .brief-inner .bi-ico{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--gold-d);border:1px solid rgba(245,166,35,.3)}
+  .brief-inner .bi-ico svg{width:20px;height:20px}
+  .brief-inner .bi-txt{flex:1;min-width:200px}
+  .brief-inner .bi-txt b{display:block;font-size:.96rem;letter-spacing:-.01em}
+  .brief-inner .bi-txt span{font-size:.82rem;color:var(--ink2)}
+  .brief-inner .btn-pill{font-size:.84rem;padding:9px 16px}
+  .foot{max-width:1080px;margin:0 auto;padding:32px 16px 52px;text-align:center}
+  .foot .fine{font-size:.82rem;color:var(--ink2);max-width:580px;margin:0 auto 18px}
+  .foot .holiday{font-size:.9rem;font-weight:800;color:var(--pine);letter-spacing:.02em;margin-bottom:10px}
+  .foot .copy{font-size:.76rem;color:#A8A8AC}
+  @media(max-width:719px){
+    .tiers{grid-template-columns:repeat(2,1fr)}
+    .grow{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:4px}
+    .sec-head::after{display:none}
+    .hero{padding-top:20px}
+    .logo small{display:none}
+  }
+  @media(max-width:379px){.tiers{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .period .dot{animation:none}.flake{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <div class="logo">
+      <span class="logo-badge">W</span>
+      <span>WonderBiotics<small>Creator Program</small></span>
+    </div>
+    <div class="spacer"></div>
+    <div class="tabs">
+      <a class="tab" href="./">December</a>
+      <a class="tab active" href="christmas.html" aria-current="page">Views</a>
+      <a class="tab" href="november.html">November</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero-wrap">
+  <div class="trees" aria-hidden="true">
+    <svg class="tree tree-l" viewBox="0 0 140 216">
+      <ellipse cx="70" cy="205" rx="56" ry="8" fill="#fff" opacity=".16" />
+      <rect x="62" y="178" width="16" height="28" rx="4" fill="#7A4A2A" />
+      <path d="M70 18 L104 80 H36 Z" fill="#35A96F" />
+      <path d="M70 56 L116 130 H24 Z" fill="#2C9B63" />
+      <path d="M70 98 L130 186 H10 Z" fill="#228A57" />
+      <path d="M37 79 q8.5 -6 17 0 t17 0 t17 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".92" />
+      <path d="M25 129 q11.5 -7 23 0 t23 0 t23 0 t23 0" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".92" />
+      <path d="M11 185 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".92" />
+      <circle cx="52" cy="112" r="4" fill="#C5283D" />
+      <circle cx="88" cy="119" r="3.4" fill="#F5A623" />
+      <circle cx="44" cy="160" r="4.4" fill="#F5A623" />
+      <circle cx="96" cy="170" r="4" fill="#C5283D" />
+      <circle cx="70" cy="141" r="4.2" fill="#F5A623" />
+      <path class="tree-star" d="M70 2 l4.6 11.4 12.2 .9 -9.3 8 2.9 12 -10.4 -6.4 -10.4 6.4 2.9 -12 -9.3 -8 12.2 -.9z" fill="#F6C453" />
+    </svg>
+    <svg class="tree tree-r" viewBox="0 0 140 216">
+      <ellipse cx="70" cy="205" rx="54" ry="8" fill="#fff" opacity=".14" />
+      <rect x="62" y="178" width="16" height="28" rx="4" fill="#7A4A2A" />
+      <path d="M70 24 L102 84 H38 Z" fill="#31A26B" />
+      <path d="M70 60 L114 132 H26 Z" fill="#2A9660" />
+      <path d="M70 100 L128 186 H12 Z" fill="#218856" />
+      <path d="M39 83 q8 -6 16 0 t16 0 t16 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9" />
+      <path d="M27 131 q11 -7 22 0 t22 0 t22 0 t22 0" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".9" />
+      <path d="M13 185 q12 -7 24 0 t24 0 t24 0 t24 0 t24 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9" />
+      <circle cx="58" cy="116" r="4" fill="#F5A623" />
+      <circle cx="90" cy="122" r="3.4" fill="#C5283D" />
+      <circle cx="48" cy="162" r="4.2" fill="#C5283D" />
+      <circle cx="94" cy="168" r="4" fill="#F5A623" />
+      <circle cx="68" cy="146" r="4" fill="#C5283D" />
+      <path class="tree-star" d="M70 8 l4.4 10.9 11.7 .9 -8.9 7.7 2.8 11.5 -10 -6.1 -10 6.1 2.8 -11.5 -8.9 -7.7 11.7 -.9z" fill="#F6C453" />
+    </svg>
+  </div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="kicker">Christmas Views Challenge · Dec 1 – Dec 31, 2026</div>
+    <h1>WONDER CHRISTMAS VIEWS<span class="star">POST · TAG · GO VIRAL</span></h1>
+    <p class="tag">Post your <strong>Daily Fiber Mix</strong> videos all December. Hit the views milestones to earn cash.</p>
+    <div class="period"><span class="dot"></span>Challenge Period: Dec 1 – Dec 31, 2026 · 11:59 PM EST</div>
+    <p class="hint">Open the product below and follow the official creator brief.</p>
+  </header>
+  <div class="ribbon" aria-hidden="true"></div>
+</div>
+
+<div class="product">
+  <a class="product-card" href="https://shop.tiktok.com/us/pdp/wonderbiotics-daily-prebiotic-fiber-powder-30-stick-packs/1732349905506177607" target="_blank" rel="noopener">
+    <span class="p-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l1 5H7z"/><path d="M7 8h10l-1 12H8z"/><path d="M10 12h4"/></svg>
+    </span>
+    <span class="p-txt">
+      <b>Daily Fiber Mix</b>
+      <span>Prebiotic Fiber Powder, 30 stick packs — the featured product for this challenge.</span>
+    </span>
+    <span class="btn-pill pine">Shop on TikTok</span>
+  </a>
+</div>
+
+<section class="sec" id="rewards">
+  <div class="sec-head">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C5283D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2" /><path d="M3 13h18M12 9v12" /><path d="M12 9C9.5 9 8 7.8 8 6.2 8 4.9 9 4 10.2 4 11.7 4 12 6 12 9z" /><path d="M12 9c2.5 0 4-1.2 4-2.8 0-1.3-1-2.2-2.2-2.2C12.3 4 12 6 12 9z" /></svg>
+      Views Milestones
+    </h2>
+    <span class="en">Highest qualified tier only — no stacking</span>
+  </div>
+  <div class="tiers">
+    <div class="tier">
+      <span class="t-name">Bronze</span>
+      <span class="t-views">2K views</span>
+      <span class="t-posts">5 videos</span>
+      <span class="reward">$50</span>
+    </div>
+    <div class="tier">
+      <span class="t-name">Silver</span>
+      <span class="t-views">10K views</span>
+      <span class="t-posts">10 videos</span>
+      <span class="reward">$150</span>
+    </div>
+    <div class="tier">
+      <span class="t-name">Gold</span>
+      <span class="t-views">20K views</span>
+      <span class="t-posts">15 videos</span>
+      <span class="reward">$250</span>
+    </div>
+    <div class="tier best">
+      <span class="t-name">Platinum</span>
+      <span class="t-views">30K views</span>
+      <span class="t-posts">20 videos</span>
+      <span class="reward">$300</span>
+    </div>
+  </div>
+  <p class="tiers-note">Each tier needs both the video count and the cumulative views. Rewards are paid at your highest qualified tier only; lower tiers do not stack.</p>
+</section>
+
+<section class="sec" id="grow">
+  <div class="sec-head">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E4D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" /></svg>
+      Grow With Us
+    </h2>
+    <span class="en">Strong performers move to our ongoing roster</span>
+  </div>
+  <div class="grow">
+    <div class="grow-card">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      </span>
+      <p><b>Long-term collaboration pool</b>Creators at Gold tier or above go first into our long-term / monthly collaboration pool and the Spotlight creator series.</p>
+    </div>
+    <div class="grow-card">
+      <span class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <p><b>Commission stays on top</b>Challenge rewards are paid in addition to your regular affiliate commission; the challenge incentive never replaces your base commission.</p>
+    </div>
+  </div>
+  <div class="grow-strip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" /></svg>
+    Great content gets noticed — we grow with our best creators.
+  </div>
+</section>
+
+<section class="sec" id="rules">
+  <div class="sec-head">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0E4D2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      How To Qualify
+    </h2>
+    <span class="en">Eligibility &amp; content rules</span>
+  </div>
+  <div class="info-grid">
+    <div class="info-item">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l1 5H7z"/><path d="M7 8h10l-1 12H8z"/></svg></span>
+      <p><b>Show &amp; mention the product</b>Daily Fiber Mix should be the hero of the video, ideally on screen and mentioned within the first 8 seconds.</p>
+    </div>
+    <div class="info-item">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.5 11.5a1.5 1.5 0 0 0 1.5 1.2h7.6a1.5 1.5 0 0 0 1.5-1.2L20 8H6"/></svg></span>
+      <p><b>Attach the product link</b>Every video must carry the Daily Fiber Mix TikTok Shop product link (the cart).</p>
+    </div>
+    <div class="info-item">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+      <p><b>40–60 seconds, on brief</b>Follow the official brief. No deals-only, duplicate or reposted content. Keep videos public for the whole challenge — hidden or deleted videos do not count.</p>
+    </div>
+    <div class="info-item">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="M12 2v16M7 7l5-5 5 5"/></svg></span>
+      <p><b>Tag &amp; hashtags</b>Tag @wonderbiotics.us and use #WonderBiotics #fyp #debloat — you may add holiday tags this season.</p>
+    </div>
+    <div class="info-item">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+      <p><b>Verified from the backend</b>Views and post counts come from the TikTok backend, checked after the challenge with your sign-up info and screenshots.</p>
+    </div>
+    <div class="info-item">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+      <p><b>Payout</b>Rewards are paid via PayPal / Wise. A W-9 is required for US payees.</p>
+    </div>
+  </div>
+</section>
+
+<div class="brief-strip">
+  <div class="brief-inner">
+    <span class="bi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg></span>
+    <div class="bi-txt">
+      <b>Need hooks, product shots and reference videos?</b>
+      <span>Open the Daily Fiber Mix creator brief for proven angles and a top reference video.</span>
+    </div>
+    <a class="btn-pill" href="https://wonderblueken-afk.github.io/daily-fiber-mix-brief/" target="_blank" rel="noopener">Open the brief</a>
+  </div>
+</div>
+
+<footer class="foot">
+  <p class="holiday">Happy Holidays from the WonderBiotics Creator Team 🎄</p>
+  <p class="fine">Milestone rewards are paid at the highest qualified tier only. This season has no top-viewed video ranking bonus and no GMV ranking bonus. Affiliate commission is settled separately.</p>
+  <p class="copy">© 2026 WonderBiotics · Christmas Views Challenge · Creator Program</p>
+</footer>
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layer = document.getElementById('snow');
+  var glyphs = ['\u2744', '\u2745', '\u2746', '\u2726'];
+  var n = window.innerWidth < 720 ? 30 : 58;
+  for(var i = 0; i < n; i++){
+    var f = document.createElement('span');
+    f.className = 'flake' + (Math.random() > 0.72 ? ' big' : '');
+    f.textContent = glyphs[i % glyphs.length];
+    var size = 8 + Math.random() * 15;
+    f.style.left = (Math.random() * 102 - 1) + '%';
+    f.style.fontSize = size.toFixed(1) + 'px';
+    f.style.opacity = (0.55 + Math.random() * 0.45).toFixed(2);
+    f.style.setProperty('--dx', (Math.random() * 70 - 34).toFixed(0) + 'px');
+    f.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+    f.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+    layer.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
