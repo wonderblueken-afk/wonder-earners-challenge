@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wonder Earners — December Challenge</title>
+<title>Wonder Earners — December Challenge · GMV + Views</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E4D2E'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='800' text-anchor='middle' fill='%23FFD37E' font-family='-apple-system,sans-serif'%3EW%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -318,8 +318,13 @@
     .tab{font-size:.74rem;padding:6px 11px}
     .logo small{display:none}
   }
+  .tiers.tiers-4{grid-template-columns:repeat(4,1fr)}
+  .tier .gmv.vv{font-size:1.22rem;letter-spacing:-.01em}
+  .tiers-note{font-size:.86rem;color:var(--ink2);line-height:1.55;margin:10px 2px 0}
+  .tiers-note strong{color:var(--ink)}
+  @media(max-width:999px){.tiers.tiers-4{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:379px){
-    .tiers{grid-template-columns:1fr}
+    .tiers,.tiers.tiers-4{grid-template-columns:1fr}
     .logo span:not(.logo-badge){display:none}
   }
   @media(prefers-reduced-motion:reduce){
@@ -342,7 +347,6 @@
     <div class="spacer"></div>
     <div class="tabs">
       <a class="tab active" href="./" aria-current="page">December</a>
-      <a class="tab" href="christmas.html">Views</a>
       <a class="tab" href="november.html">November</a>
     </div>
   </div>
@@ -397,7 +401,7 @@
   <header class="hero">
     <div class="kicker">December Challenge · Dec 1 – Dec 31</div>
     <h1>WONDER EARNERS<span class="star">EARN LIKE A STAR</span></h1>
-    <p class="tag">The holiday rush is the biggest selling month of the year. Post, tag, and stack <strong>cash rewards + bonus commission</strong> all December long. <strong>The December board starts from zero.</strong></p>
+    <p class="tag">One December challenge, two ways to win: <strong>GMV cash tiers</strong>, <strong>views milestones</strong> and <strong>bonus commission</strong> — all in the same month. <strong>The December board starts from zero.</strong></p>
     <div class="period"><span class="dot"></span>Challenge Period: Dec 1 – Dec 31, 2026 (EST) · Christmas &amp; New Year</div>
     <p class="hint">Same tiers, same boost as November — new month, new winner list. <a href="november.html">November results are archived here</a>.</p>
   </header>
@@ -486,6 +490,40 @@
       <span class="reward">$1,000 REWARD</span>
     </div>
   </div>
+</section>
+
+<!-- ===== views milestones ===== -->
+<section class="sec" id="views">
+  <div class="sec-head">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C5283D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      Views Milestones
+    </h2>
+    <span class="en">Total views across all your December videos</span>
+  </div>
+  <div class="tiers tiers-4">
+    <div class="tier">
+      <span class="gmv vv">2K total views</span>
+      <span class="posts">5 videos</span>
+      <span class="reward">$50 REWARD</span>
+    </div>
+    <div class="tier">
+      <span class="gmv vv">10K total views</span>
+      <span class="posts">10 videos</span>
+      <span class="reward">$150 REWARD</span>
+    </div>
+    <div class="tier">
+      <span class="gmv vv">20K total views</span>
+      <span class="posts">15 videos</span>
+      <span class="reward">$250 REWARD</span>
+    </div>
+    <div class="tier best">
+      <span class="gmv vv">30K total views</span>
+      <span class="posts">20 videos</span>
+      <span class="reward">$300 REWARD</span>
+    </div>
+  </div>
+  <p class="tiers-note"><strong>Views = total views across all your challenge videos</strong> (combined, not per video). Each tier needs both the video count and the total views. Paid at your highest qualified tier only; lower tiers do not stack.</p>
 </section>
 
 <!-- ===== commission ===== -->
@@ -610,7 +648,7 @@
       <span class="ic">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
       </span>
-      <p><b>Get paid</b> — rewards paid at your highest tier only. Cash via PayPal / Wise — W-9 needed.</p>
+      <p><b>Payout timing</b> — all incentives are settled 30 days after your video is published. GMV rewards, views milestones and bonus commission are paid together.</p>
     </div>
     <div class="info-item">
       <span class="ic">
@@ -624,7 +662,7 @@
 <!-- ===== footer ===== -->
 <footer class="foot">
   <p class="holiday">Happy Holidays from the WonderBiotics Creator Team 🎄</p>
-  <p class="fine">Reward tiers and commission boost cannot be stacked. December rewards are counted separately from November — no rollover of GMV or posts between months.</p>
+  <p class="fine">GMV tiers and views milestones are each paid at the highest qualified tier only. December rewards are counted separately from November — no rollover of GMV, views or posts between months.</p>
   <div class="switcher">
     <a class="on" href="./">December Challenge</a>
     <a href="november.html">November Challenge</a>
