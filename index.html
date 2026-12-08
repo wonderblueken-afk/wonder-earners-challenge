@@ -164,7 +164,7 @@
     padding:18px 16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;
   }
   .tier::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red),#E8637A 55%,var(--gold))}
-  .tier .gmv{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;padding-right:26px}
+  .tier .vcount{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;padding-right:26px}
   .tier .posts{font-size:.8rem;color:var(--ink2);font-weight:600}
   .tier .reward{
     margin-top:8px;align-self:flex-start;font-size:.85rem;font-weight:800;color:#fff;
@@ -230,7 +230,7 @@
     .logo small{display:none}
   }
   .tiers.tiers-4{grid-template-columns:repeat(4,1fr)}
-  .tier .gmv.vv{font-size:1.22rem;letter-spacing:-.01em}
+  .tier .vcount{font-size:1.22rem;letter-spacing:-.01em;padding-right:26px}
   .tiers-note{font-size:.86rem;color:var(--ink2);line-height:1.55;margin:10px 2px 0}
   .tiers-note strong{color:var(--ink)}
   @media(max-width:999px){.tiers.tiers-4{grid-template-columns:repeat(2,1fr)}}
@@ -239,7 +239,7 @@
     .logo span:not(.logo-badge){display:none}
   }
   @media(max-width:430px){
-    .tier .gmv.vv{font-size:.97rem;padding-right:10px}
+    .tier .vcount{font-size:.97rem;padding-right:10px}
     .hero .period{font-size:.78rem;padding:8px 14px;gap:8px}
     .hero .hint{font-size:.76rem}
   }
@@ -376,22 +376,22 @@
   </div>
   <div class="tiers tiers-4">
     <div class="tier">
-      <span class="gmv vv">2K total views</span>
+      <span class="vcount">2K total views</span>
       <span class="posts">5 videos</span>
       <span class="reward">$50 REWARD</span>
     </div>
     <div class="tier">
-      <span class="gmv vv">10K total views</span>
+      <span class="vcount">10K total views</span>
       <span class="posts">10 videos</span>
       <span class="reward">$150 REWARD</span>
     </div>
     <div class="tier">
-      <span class="gmv vv">20K total views</span>
+      <span class="vcount">20K total views</span>
       <span class="posts">15 videos</span>
       <span class="reward">$250 REWARD</span>
     </div>
     <div class="tier best">
-      <span class="gmv vv">30K total views</span>
+      <span class="vcount">30K total views</span>
       <span class="posts">20 videos</span>
       <span class="reward">$300 REWARD</span>
     </div>
